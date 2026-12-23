@@ -1,0 +1,4185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="loading">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>InteractUp® — Where ambition meets execution</title>
+  <meta name="description"
+    content="InteractUp is a free national youth community for public speaking, debate, leadership, live industry projects and startups: 6,000+ members across 45+ campuses.">
+  <meta property="og:title" content="InteractUp — Where ambition meets execution">
+  <meta property="og:description"
+    content="Free public speaking, leadership and live-project community for students, colleges, brands and founders across India.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://interactup.in/assets/images/logo.png">
+  <meta name="theme-color" content="#06070b">
+  <link rel="icon" href="https://interactup.in/assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Geist:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1eee6;
+      --ink: #14120f;
+      --mut: #55514a;
+      --glass: rgba(247, 244, 237, .78);
+      --line: rgba(20, 18, 15, .16);
+      --acc: #e69500;
+      --accink: #1a1000;
+      --acct: #9a4a00;
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #06070b;
+      --ink: #f6f3ec;
+      --mut: #b9b5ab;
+      --glass: rgba(12, 14, 22, .74);
+      --line: rgba(255, 255, 255, .15);
+      --acc: #ffb300;
+      --acct: #ffb300;
+      color-scheme: dark
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 88px)
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 1rem/1.6 Geist, system-ui, sans-serif;
+      overflow-x: hidden
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--bg);
+      z-index: 60
+    }
+
+    #gl,
+    #map {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none
+    }
+
+    #gl {
+      z-index: 0
+    }
+
+    #map {
+      z-index: 1
+    }
+
+    main,
+    footer {
+      position: relative;
+      z-index: 2
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Unbounded, sans-serif;
+      font-weight: 700;
+      letter-spacing: -.04em;
+      line-height: 1.04
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--acc);
+      outline-offset: 3px;
+      border-radius: 4px
+    }
+
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: -5rem;
+      z-index: 99;
+      background: var(--acc);
+      color: var(--accink);
+      padding: .7rem 1rem;
+      font-weight: 600
+    }
+
+    .skip:focus {
+      top: calc(env(safe-area-inset-top, 0px) + .5rem)
+    }
+
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 clamp(1.1rem, 4vw, 3rem)
+    }
+
+    #prog {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 3px;
+      width: 100%;
+      background: var(--acc);
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      z-index: 70
+    }
+
+    #notice {
+      position: relative;
+      z-index: 55;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 18%, var(--bg)), var(--bg));
+      border-bottom: 1px solid var(--line);
+      padding: .42rem 1rem;
+      text-align: center;
+      font-size: .83rem;
+      font-weight: 500;
+      color: var(--ink)
+    }
+
+    #notice[hidden] {
+      display: none
+    }
+
+    header {
+      position: sticky;
+      top: calc(env(safe-area-inset-top, 0px) + 10px);
+      z-index: 50;
+      margin: 10px auto 0;
+      width: min(calc(100% - 1.6rem), 1020px)
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .6rem;
+      padding: .4rem .5rem .4rem 1.2rem;
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid var(--line);
+      border-radius: 99px
+    }
+
+    .brand {
+      font: 700 1rem Unbounded, sans-serif;
+      letter-spacing: -.04em;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem
+    }
+
+    .brand img {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      object-fit: contain
+    }
+
+    nav ul {
+      display: none;
+      list-style: none
+    }
+
+    nav a {
+      display: block;
+      padding: .5rem .82rem;
+      color: var(--mut);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: .88rem;
+      border-radius: 99px;
+      transition: color .15s, background .15s
+    }
+
+    nav a:hover {
+      color: var(--ink);
+      background: var(--line)
+    }
+
+    @media(min-width:900px) {
+      nav ul {
+        display: flex
+      }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: .45rem
+    }
+
+    .kbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      min-height: 40px;
+      padding: 0 .85rem;
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      color: var(--mut);
+      font-weight: 500;
+      font-size: .85rem;
+      transition: color .15s, border-color .15s
+    }
+
+    .kbtn:hover {
+      color: var(--ink);
+      border-color: var(--ink)
+    }
+
+    .kbtn kbd {
+      display: none;
+      font: 600 .72rem Geist, sans-serif;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: .05rem .35rem
+    }
+
+    @media(min-width:900px) {
+      .kbtn kbd {
+        display: inline-block
+      }
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 50%;
+      transition: transform .3s cubic-bezier(.3, 1.6, .5, 1)
+    }
+
+    .icon-btn:hover {
+      transform: rotate(20deg) scale(1.08)
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9
+    }
+
+    .sun {
+      display: none
+    }
+
+    [data-theme="light"] .sun {
+      display: block
+    }
+
+    [data-theme="light"] .moon {
+      display: none
+    }
+
+    .hero {
+      min-height: calc(100svh - 90px);
+      display: flex;
+      align-items: flex-end;
+      padding: 4rem 0 clamp(2.5rem, 6vw, 4.2rem);
+      position: relative
+    }
+
+    .hero-col {
+      max-width: 580px;
+      position: relative;
+      z-index: 3
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .36rem .9rem;
+      margin-bottom: 1.2rem;
+      border-radius: 99px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--mut)
+    }
+
+    .eyebrow i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--acc);
+      box-shadow: 0 0 10px var(--acc);
+      animation: live 2s ease-in-out infinite
+    }
+
+    @keyframes live {
+      50% {
+        transform: scale(1.45);
+        opacity: .55
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 6.2rem);
+      max-width: 12ch;
+      text-shadow: 0 0 44px var(--bg)
+    }
+
+    .hero h1 span {
+      display: block;
+      overflow: hidden;
+      padding-bottom: .08em
+    }
+
+    .hero h1 span b {
+      display: block;
+      font-weight: inherit;
+      animation: up .9s cubic-bezier(.16, 1, .3, 1) both
+    }
+
+    .hero h1 span:nth-child(2) b {
+      animation-delay: .08s
+    }
+
+    .hero h1 span:nth-child(3) b {
+      animation-delay: .16s;
+      background: linear-gradient(120deg, var(--ink) 10%, var(--acc) 55%, #ff5a3c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    @keyframes up {
+      from {
+        transform: translateY(105%)
+      }
+    }
+
+    .hero-row {
+      display: grid;
+      gap: 2rem;
+      margin-top: 1.9rem
+    }
+
+    @media(min-width:960px) {
+      .hero-row {
+        grid-template-columns: minmax(0, 540px) 1fr;
+        align-items: end
+      }
+    }
+
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: .2rem;
+      padding: .3rem;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-radius: 99px
+    }
+
+    .tab {
+      background: none;
+      border: 0;
+      min-height: 42px;
+      padding: 0 1rem;
+      border-radius: 99px;
+      color: var(--mut);
+      font-weight: 600;
+      font-size: .88rem;
+      transition: background .2s, color .2s
+    }
+
+    .tab:hover {
+      color: var(--ink)
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--ink);
+      color: var(--bg)
+    }
+
+    .lead {
+      margin-top: 1.1rem;
+      font-size: 1.07rem;
+      max-width: 46ch;
+      min-height: 4.8em;
+      color: var(--ink);
+      text-shadow: 0 0 18px var(--bg), 0 0 8px var(--bg);
+      transition: opacity .2s ease, transform .2s ease
+    }
+
+    .lead.swap {
+      opacity: 0;
+      transform: translateY(6px)
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .6rem;
+      margin-top: .75rem
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      min-height: 50px;
+      padding: 0 1.5rem;
+      background: linear-gradient(135deg, var(--acc), #ff8811);
+      color: var(--accink);
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 99px;
+      transition: transform .2s, box-shadow .25s, filter .2s;
+      box-shadow: 0 8px 28px -8px color-mix(in srgb, var(--acc) 65%, transparent)
+    }
+
+    .cta::after {
+      content: "→";
+      font-size: 1.05em;
+      transition: transform .2s cubic-bezier(.3, 1.6, .5, 1)
+    }
+
+    .cta:hover {
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--acc) 26%, transparent), 0 14px 36px -8px color-mix(in srgb, var(--acc) 70%, transparent);
+      filter: brightness(1.06)
+    }
+
+    .cta:hover::after {
+      transform: translateX(4px)
+    }
+
+    .hint {
+      justify-self: end;
+      max-width: 29ch;
+      font-size: .88rem;
+      color: var(--mut);
+      text-align: right;
+      display: none;
+      text-shadow: 0 0 12px var(--bg)
+    }
+
+    @media(min-width:960px) {
+      .hint {
+        display: block
+      }
+    }
+
+    #orb-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      transition: opacity .35s ease
+    }
+
+    #orb-layer.hidden {
+      opacity: 0;
+      visibility: hidden
+    }
+
+    #orb-layer.docked {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin-top: 1.4rem;
+      opacity: 1 !important;
+      visibility: visible !important
+    }
+
+    .orb-pill {
+      position: fixed;
+      left: 0;
+      top: 0;
+      pointer-events: auto;
+      background: none;
+      border: 0;
+      padding: 6px;
+      margin: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      will-change: transform, opacity
+    }
+
+    #orb-layer.docked .orb-pill {
+      position: static;
+      transform: none !important;
+      opacity: 1 !important;
+      padding: 0
+    }
+
+    #orb-layer.hidden .orb-pill {
+      pointer-events: none
+    }
+
+    .orb-inner {
+      display: flex;
+      align-items: center;
+      gap: .58rem;
+      min-height: 40px;
+      padding: .46rem .95rem .46rem .72rem;
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(1.5);
+      border: 1px solid color-mix(in srgb, var(--oc, var(--acc)) 55%, var(--line));
+      border-radius: 99px;
+      box-shadow: 0 8px 26px -10px rgba(0, 0, 0, .55), 0 0 18px -6px color-mix(in srgb, var(--oc, var(--acc)) 50%, transparent);
+      transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .2s, box-shadow .25s, background .2s;
+      white-space: nowrap
+    }
+
+    .orb-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex: none;
+      background: var(--oc, var(--acc));
+      box-shadow: 0 0 12px var(--oc, var(--acc))
+    }
+
+    .orb-txt {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.15;
+      text-align: left
+    }
+
+    .orb-name {
+      font-size: .84rem;
+      font-weight: 600;
+      color: var(--ink)
+    }
+
+    .orb-tag {
+      font-size: .68rem;
+      font-weight: 500;
+      color: var(--mut);
+      letter-spacing: .02em
+    }
+
+    .orb-go {
+      font-size: .82rem;
+      color: var(--oc, var(--acc));
+      opacity: .6;
+      transition: opacity .2s, transform .2s
+    }
+
+    .orb-pill:hover .orb-inner,
+    .orb-pill:focus-visible .orb-inner {
+      transform: scale(1.09);
+      border-color: var(--oc, var(--acc));
+      background: color-mix(in srgb, var(--glass) 75%, var(--oc, var(--acc)) 25%)
+    }
+
+    .orb-pill:hover .orb-go {
+      opacity: 1;
+      transform: translateX(2px)
+    }
+
+    .mq {
+      overflow: hidden;
+      border-block: 1px solid var(--line);
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      padding: 1rem 0
+    }
+
+    .mq div {
+      display: flex;
+      gap: 2.5rem;
+      width: max-content;
+      animation: mq 40s linear infinite
+    }
+
+    .mq:hover div {
+      animation-play-state: paused
+    }
+
+    .mq span {
+      font: 700 clamp(1.5rem, 3.8vw, 2.7rem) Unbounded, sans-serif;
+      letter-spacing: -.04em;
+      white-space: nowrap;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 2.5rem
+    }
+
+    .mq span::after {
+      content: "";
+      width: .48em;
+      height: .48em;
+      background: var(--acc);
+      border-radius: 50%
+    }
+
+    @keyframes mq {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    section {
+      padding: clamp(3.8rem, 8vw, 6.8rem) 0
+    }
+
+    h2 {
+      font-size: clamp(1.85rem, 4.1vw, 3.5rem);
+      max-width: 19ch
+    }
+
+    .sub {
+      color: var(--mut);
+      max-width: 50ch;
+      margin-top: .85rem
+    }
+
+    [data-r] {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .8s cubic-bezier(.16, 1, .3, 1), transform .8s cubic-bezier(.16, 1, .3, 1)
+    }
+
+    [data-r].in {
+      opacity: 1;
+      transform: none
+    }
+
+    .panel {
+      position: relative;
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: clamp(1.25rem, 3vw, 2.1rem);
+      overflow: hidden;
+      transition: opacity .8s cubic-bezier(.16, 1, .3, 1), border-color .3s, box-shadow .35s, transform .28s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--c, var(--acc)) 24%, transparent), transparent 68%);
+      opacity: 0;
+      transition: opacity .3s;
+      pointer-events: none
+    }
+
+    .panel:hover::before {
+      opacity: 1
+    }
+
+    .imp {
+      padding: clamp(2.8rem, 5vw, 4.2rem) 0
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem
+    }
+
+    @media(min-width:800px) {
+      .stats {
+        grid-template-columns: repeat(4, 1fr)
+      }
+    }
+
+    .stat b {
+      display: block;
+      font: 700 clamp(2.2rem, 5.2vw, 3.9rem)/1 Unbounded, sans-serif;
+      letter-spacing: -.05em
+    }
+
+    .stat span {
+      color: var(--mut)
+    }
+
+    .ann-grid {
+      display: grid;
+      gap: .9rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      margin-top: 1.5rem
+    }
+
+    .ann-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: .6rem;
+      padding: 1.25rem
+    }
+
+    .ann-tag {
+      display: inline-block;
+      width: max-content;
+      font-size: .74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      padding: .2rem .65rem;
+      border-radius: 99px;
+      border: 1px solid var(--acc);
+      color: var(--acct)
+    }
+
+    .ann-card h3 {
+      font-size: 1.08rem
+    }
+
+    .ann-card p {
+      font-size: .9rem;
+      color: var(--mut)
+    }
+
+    .bento {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2.5rem
+    }
+
+    @media(min-width:900px) {
+      .bento {
+        grid-template-columns: repeat(12, 1fr)
+      }
+
+      .b1 {
+        grid-column: span 7
+      }
+
+      .b2 {
+        grid-column: span 5
+      }
+
+      .b3 {
+        grid-column: span 5
+      }
+
+      .b4 {
+        grid-column: span 7
+      }
+
+      .bento .panel {
+        min-height: 270px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between
+      }
+    }
+
+    .bento .panel::after {
+      content: "";
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--c, var(--acc)), transparent);
+      opacity: .55;
+      transition: opacity .3s
+    }
+
+    .bento .panel:hover {
+      border-color: color-mix(in srgb, var(--c, var(--acc)) 50%, var(--line));
+      box-shadow: 0 24px 60px -28px color-mix(in srgb, var(--c, var(--acc)) 45%, transparent)
+    }
+
+    .bento-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.8rem
+    }
+
+    .bento-num {
+      font: 700 .78rem Unbounded, sans-serif;
+      letter-spacing: .08em;
+      color: var(--c, var(--acc));
+      padding: .3rem .75rem;
+      border-radius: 99px;
+      border: 1px solid color-mix(in srgb, var(--c, var(--acc)) 40%, transparent);
+      background: color-mix(in srgb, var(--c, var(--acc)) 12%, transparent)
+    }
+
+    .bento-top>i {
+      display: block;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 32%, #fff8, var(--c) 65%);
+      box-shadow: 0 0 36px var(--c);
+      animation: pulse 3.5s ease-in-out infinite
+    }
+
+    @keyframes pulse {
+      50% {
+        transform: scale(1.22);
+        opacity: .75
+      }
+    }
+
+    .bento h3 {
+      font-size: clamp(1.45rem, 2.4vw, 2.15rem);
+      margin-bottom: .8rem
+    }
+
+    .bento p {
+      color: var(--mut);
+      max-width: 44ch
+    }
+
+    .core-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2.5rem
+    }
+
+    @media(min-width:960px) {
+      .core-grid {
+        grid-template-columns: 1fr 1.15fr
+      }
+    }
+
+    .ladder {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .5rem;
+      margin: 1.1rem 0
+    }
+
+    @media(min-width:560px) {
+      .ladder {
+        grid-template-columns: repeat(6, 1fr)
+      }
+    }
+
+    .rung {
+      padding: .6rem .4rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      text-align: center;
+      font-size: .74rem;
+      color: var(--mut);
+      transition: .2s
+    }
+
+    .rung b {
+      display: block;
+      font: 700 .78rem Unbounded, sans-serif;
+      margin-bottom: .15rem
+    }
+
+    .rung.on {
+      border-color: var(--acc);
+      background: color-mix(in srgb, var(--acc) 16%, transparent);
+      color: var(--ink);
+      transform: translateY(-2px)
+    }
+
+    .rung.done {
+      border-color: #3ddc97;
+      color: #3ddc97
+    }
+
+    .st-log {
+      font-size: .88rem;
+      color: var(--mut);
+      min-height: 2.6em;
+      padding: .65rem .9rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 1rem
+    }
+
+    .com-box {
+      margin-top: 1.1rem;
+      padding-top: 1.05rem;
+      border-top: 1px solid var(--line)
+    }
+
+    .com-box h3 {
+      font-size: clamp(1.3rem, 2.3vw, 1.85rem);
+      margin: .35rem 0 .55rem
+    }
+
+    .com-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      margin-top: .95rem
+    }
+
+    .com-tags span {
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: .26rem .75rem;
+      font-size: .8rem;
+      color: var(--mut)
+    }
+
+    .gal-grid,
+    .ini {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      margin-top: 1.4rem
+    }
+
+    .gal-card,
+    .ini .panel {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: .7rem
+    }
+
+    .gal-card small,
+    .ini small {
+      color: var(--acct);
+      font-weight: 600
+    }
+
+    .gal-card h3,
+    .ini h3 {
+      font-size: 1.14rem;
+      margin: .25rem 0 .35rem
+    }
+
+    .gal-card p,
+    .ini p {
+      color: var(--mut);
+      font-size: .91rem
+    }
+
+    .mini-link {
+      font-size: .84rem;
+      font-weight: 600;
+      color: var(--acct);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      margin-top: .4rem
+    }
+
+    .mini-link:hover {
+      text-decoration: underline
+    }
+
+    .ld-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      margin-top: 1.4rem
+    }
+
+    .ld-card {
+      padding: 1.3rem
+    }
+
+    .ld-card small {
+      color: var(--acct);
+      font-weight: 600
+    }
+
+    .ld-card h3 {
+      font-size: 1.2rem;
+      margin: .3rem 0 .4rem
+    }
+
+    .ld-card p {
+      color: var(--mut);
+      font-size: .9rem
+    }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .95rem 1.1rem;
+      border-top: 1px solid var(--line)
+    }
+
+    .lb-row:first-child {
+      border-top: 0
+    }
+
+    .lb-pts {
+      font: 700 1.2rem Unbounded, sans-serif;
+      color: var(--acct);
+      white-space: nowrap
+    }
+
+    .net {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2.5rem
+    }
+
+    @media(min-width:900px) {
+      .net {
+        grid-template-columns: 1.15fr 1fr
+      }
+    }
+
+    .panel svg {
+      width: 100%;
+      max-width: 440px;
+      display: block;
+      margin: auto
+    }
+
+    .nd {
+      cursor: pointer
+    }
+
+    .nd circle {
+      transition: r .2s, fill .2s
+    }
+
+    .nd text {
+      font: 500 10px Geist, sans-serif;
+      fill: var(--mut);
+      pointer-events: none
+    }
+
+    .nd.on text {
+      fill: var(--ink);
+      font-weight: 600
+    }
+
+    .flow {
+      animation: flow 2.4s linear infinite
+    }
+
+    @keyframes flow {
+      to {
+        stroke-dashoffset: -18
+      }
+    }
+
+    .halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: halo 2.4s ease-out infinite
+    }
+
+    @keyframes halo {
+      from {
+        transform: scale(1);
+        opacity: .7
+      }
+
+      to {
+        transform: scale(4);
+        opacity: 0
+      }
+    }
+
+    .dos {
+      min-height: 170px
+    }
+
+    .dos small {
+      color: var(--acct);
+      font-weight: 600
+    }
+
+    .dos h3 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      margin: .4rem 0 .85rem
+    }
+
+    .dos dt {
+      font-size: .85rem;
+      color: var(--mut);
+      margin-top: .8rem
+    }
+
+    .dos dd {
+      font-weight: 500
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      list-style: none;
+      margin-top: 1.25rem
+    }
+
+    .chip {
+      min-height: 40px;
+      padding: 0 .92rem;
+      border: 1px solid var(--line);
+      background: transparent;
+      border-radius: 99px;
+      font-weight: 500;
+      font-size: .87rem;
+      transition: background .15s, color .15s, transform .15s
+    }
+
+    .chip:hover {
+      border-color: var(--ink)
+    }
+
+    .chip:active {
+      transform: scale(.96)
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--acc);
+      color: var(--accink);
+      border-color: var(--acc)
+    }
+
+    .tools {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2.5rem
+    }
+
+    @media(min-width:960px) {
+      .tools {
+        grid-template-columns: 5fr 6fr
+      }
+    }
+
+    .tool h3 {
+      font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+      margin: .45rem 0 .65rem
+    }
+
+    .k {
+      color: var(--acct);
+      font-weight: 600;
+      font-size: .88rem
+    }
+
+    .tool>p {
+      color: var(--mut)
+    }
+
+    .field {
+      margin-top: 1.05rem
+    }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: .92rem
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 42px;
+      accent-color: var(--acc);
+      background: none
+    }
+
+    .out {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-block: 1px solid var(--line);
+      margin: 1rem 0
+    }
+
+    .out>div {
+      padding: .85rem 0
+    }
+
+    .out>div+div {
+      padding-left: 1rem;
+      border-left: 1px solid var(--line)
+    }
+
+    .out span {
+      font-size: .85rem;
+      color: var(--mut)
+    }
+
+    .out output {
+      display: block;
+      font: 700 clamp(1.4rem, 2.4vw, 2rem)/1.15 Unbounded, sans-serif;
+      letter-spacing: -.04em
+    }
+
+    ol.it {
+      list-style: none;
+      display: grid;
+      gap: .35rem;
+      color: var(--mut);
+      font-size: .9rem;
+      min-height: 6rem
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 1.35rem;
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+      border-radius: 99px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      text-decoration: none;
+      transition: transform .15s, opacity .15s, background .15s, color .15s
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--acc);
+      border-color: var(--acc);
+      color: var(--accink)
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line)
+    }
+
+    .btn:disabled {
+      opacity: .35;
+      cursor: not-allowed
+    }
+
+    .btn.full {
+      width: 100%;
+      margin-top: 1rem
+    }
+
+    .q {
+      font: 500 clamp(1.08rem, 1.85vw, 1.38rem)/1.38 Geist, sans-serif;
+      border-left: 3px solid var(--acc);
+      padding-left: 1rem;
+      margin: .85rem 0
+    }
+
+    .mode-badge {
+      display: inline-block;
+      margin-left: .4rem;
+      font-size: .72rem;
+      padding: .15rem .55rem;
+      border-radius: 99px;
+      border: 1px solid var(--acc);
+      color: var(--acc);
+      vertical-align: middle
+    }
+
+    .ring {
+      position: relative;
+      width: 138px;
+      height: 138px;
+      margin: 1rem auto
+    }
+
+    .ring svg {
+      transform: rotate(-90deg);
+      width: 100%;
+      height: 100%
+    }
+
+    .ring circle {
+      fill: none;
+      stroke-width: 4
+    }
+
+    .ring .tr {
+      stroke: var(--line)
+    }
+
+    .ring .pr {
+      stroke: var(--acc);
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1s linear
+    }
+
+    .ring output {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font: 700 2.4rem Unbounded, sans-serif;
+      letter-spacing: -.05em
+    }
+
+    .done .ring output {
+      color: var(--acct)
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      justify-content: center
+    }
+
+    fieldset {
+      border: 0;
+      margin-top: 1.15rem
+    }
+
+    legend {
+      font-weight: 600;
+      font-size: .9rem;
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      padding-bottom: .4rem
+    }
+
+    .chk {
+      display: flex;
+      gap: .75rem;
+      align-items: center;
+      min-height: 42px;
+      border-top: 1px solid var(--line);
+      color: var(--mut);
+      font-size: .92rem;
+      cursor: pointer
+    }
+
+    .chk input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--acc)
+    }
+
+    .mic {
+      margin-top: 1rem;
+      border-top: 1px solid var(--line);
+      padding-top: .5rem
+    }
+
+    #mic-wave {
+      display: block;
+      width: 100%;
+      height: 48px;
+      margin: .5rem 0;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--line) 25%, transparent)
+    }
+
+    .m4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .55rem;
+      margin-top: .75rem
+    }
+
+    @media(min-width:560px) {
+      .m4 {
+        grid-template-columns: repeat(4, 1fr)
+      }
+    }
+
+    .m4 div {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: .65rem
+    }
+
+    .m4 b {
+      display: block;
+      font: 700 1.4rem Unbounded, sans-serif;
+      letter-spacing: -.04em
+    }
+
+    .m4 span {
+      font-size: .78rem;
+      color: var(--mut)
+    }
+
+    .li-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--acc);
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--acc) 7%, transparent)
+    }
+
+    .li-box pre {
+      white-space: pre-wrap;
+      font: 400 .87rem/1.5 Geist, sans-serif;
+      color: var(--ink);
+      margin-bottom: .7rem
+    }
+
+    .track-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: 1.6rem
+    }
+
+    .track-preview {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-top: 1.8rem
+    }
+
+    caption {
+      position: absolute;
+      left: -9999px
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 1.25rem 1rem;
+      vertical-align: baseline;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: background .2s
+    }
+
+    thead th {
+      font-size: .85rem;
+      color: var(--mut);
+      font-weight: 600;
+      padding-block: .85rem;
+      border-bottom-color: var(--ink)
+    }
+
+    tbody th {
+      font: 700 clamp(1.2rem, 2.1vw, 1.8rem)/1.1 Unbounded, sans-serif;
+      letter-spacing: -.04em;
+      transition: transform .25s
+    }
+
+    td {
+      color: var(--mut)
+    }
+
+    tbody tr:hover :is(th, td) {
+      background: var(--ink);
+      color: var(--bg)
+    }
+
+    tbody tr:hover th {
+      transform: translateX(.5rem)
+    }
+
+    @media(max-width:760px) {
+      thead {
+        display: none
+      }
+
+      tr,
+      th,
+      td {
+        display: block
+      }
+
+      tr {
+        margin-bottom: 1rem
+      }
+
+      th,
+      td {
+        border: 0;
+        padding: .45rem 1rem
+      }
+
+      td::before {
+        content: attr(data-l) ": ";
+        font-weight: 600
+      }
+
+      tbody tr:hover th {
+        transform: none
+      }
+    }
+
+    .fy {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2.5rem
+    }
+
+    @media(min-width:900px) {
+      .fy {
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        align-items: start
+      }
+
+      .fy-tabs {
+        position: sticky;
+        top: 100px
+      }
+    }
+
+    .fy-tabs {
+      display: grid;
+      gap: .5rem
+    }
+
+    .fy-tabs button {
+      text-align: left;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 1rem 1.2rem;
+      transition: background .2s, color .2s, transform .2s
+    }
+
+    .fy-tabs button:hover {
+      transform: translateX(4px)
+    }
+
+    .fy-tabs b {
+      display: block;
+      font: 700 clamp(1.2rem, 2.1vw, 1.7rem) Unbounded, sans-serif;
+      letter-spacing: -.04em
+    }
+
+    .fy-tabs small {
+      color: var(--mut)
+    }
+
+    .fy-tabs button[aria-selected="true"] {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink)
+    }
+
+    .fy-tabs button[aria-selected="true"] small {
+      color: inherit;
+      opacity: .75
+    }
+
+    .fy-p[hidden] {
+      display: none
+    }
+
+    .fy-p h3 {
+      font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+      margin: .4rem 0 .85rem
+    }
+
+    .note {
+      color: var(--mut);
+      font-size: .85rem;
+      margin-top: .7rem
+    }
+
+    .quiz-prog {
+      height: 4px;
+      background: var(--line);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: .8rem 0 1rem
+    }
+
+    .quiz-prog b {
+      display: block;
+      height: 100%;
+      background: var(--acc);
+      transition: width .3s
+    }
+
+    .res {
+      margin-top: 1rem;
+      padding: 1.15rem;
+      border: 1px solid var(--acc);
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--acc) 6%, transparent)
+    }
+
+    .res h4 {
+      font: 700 1.3rem Unbounded, sans-serif;
+      letter-spacing: -.04em;
+      margin-bottom: .45rem
+    }
+
+    .res p {
+      color: var(--mut);
+      max-width: 52ch
+    }
+
+    .ben {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin: 1rem 0
+    }
+
+    .ben li {
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: .28rem .8rem;
+      font-size: .84rem;
+      color: var(--mut)
+    }
+
+    .svc {
+      border: 0;
+      margin-top: .4rem
+    }
+
+    .ev {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: .3rem 1rem;
+      align-items: center;
+      padding: 1rem 0;
+      border-top: 1px solid var(--line)
+    }
+
+    .ev time {
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: .45rem;
+      font: 700 1.25rem/1 Unbounded, sans-serif;
+      text-align: center
+    }
+
+    .ev time small {
+      font: 500 .7rem Geist, sans-serif;
+      color: var(--mut)
+    }
+
+    .ev h4 {
+      font: 600 1.02rem Geist, sans-serif
+    }
+
+    .ev p {
+      color: var(--mut);
+      font-size: .88rem
+    }
+
+    .ev .row {
+      grid-column: 1/-1;
+      justify-content: flex-start
+    }
+
+    .ev .btn {
+      min-height: 38px;
+      padding: 0 1rem;
+      font-size: .85rem
+    }
+
+    .ev .btn[aria-pressed="true"] {
+      background: var(--acc);
+      border-color: var(--acc);
+      color: var(--accink)
+    }
+
+    .jr-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: end
+    }
+
+    .jr-bar {
+      height: 3px;
+      background: var(--line);
+      margin-top: 1.4rem;
+      border-radius: 3px;
+      overflow: hidden
+    }
+
+    .jr-bar b {
+      display: block;
+      height: 100%;
+      background: var(--acc);
+      transform: scaleX(0);
+      transform-origin: 0 50%
+    }
+
+    .jr-track {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2rem
+    }
+
+    .jr-card {
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color .3s, transform .3s
+    }
+
+    .jr-card.on {
+      border-color: var(--c);
+      transform: translateY(-6px)
+    }
+
+    .jr-card .m {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-weight: 600;
+      font-size: .9rem;
+      color: var(--mut)
+    }
+
+    .jr-card .m::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--c);
+      box-shadow: 0 0 22px var(--c)
+    }
+
+    .jr-card h3 {
+      font-size: clamp(1.5rem, 2.7vw, 2.2rem);
+      margin: 1rem 0 .7rem
+    }
+
+    .jr-card p {
+      color: var(--mut);
+      max-width: 40ch
+    }
+
+    .jr-on {
+      padding: 0
+    }
+
+    .jr-on .jr-pin {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      padding-top: 5rem
+    }
+
+    .jr-on .jr-track {
+      display: flex;
+      width: max-content;
+      gap: 1.5rem;
+      padding-inline: clamp(1.1rem, 4vw, 3rem)
+    }
+
+    .jr-on .jr-card {
+      width: min(480px, 72vw);
+      min-height: 320px
+    }
+
+    .gb {
+      display: grid;
+      gap: 1.2rem;
+      margin-top: 2.5rem
+    }
+
+    @media(min-width:900px) {
+      .gb {
+        grid-template-columns: 5fr 6fr;
+        align-items: center
+      }
+    }
+
+    .gcv {
+      padding: 0;
+      aspect-ratio: 1;
+      max-height: 580px;
+      width: 100%
+    }
+
+    .gcv canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: pan-y
+    }
+
+    #gl-info h3 {
+      font-size: clamp(1.5rem, 2.7vw, 2.2rem);
+      margin: .4rem 0 .6rem
+    }
+
+    #gl-info p {
+      color: var(--mut)
+    }
+
+    .faq details {
+      border-top: 1px solid var(--line);
+      padding: 1rem 0
+    }
+
+    .faq details:last-child {
+      border-bottom: 1px solid var(--line)
+    }
+
+    .faq summary {
+      cursor: pointer;
+      font: 700 1.1rem Unbounded, sans-serif;
+      letter-spacing: -.03em;
+      min-height: 44px;
+      display: flex;
+      align-items: center
+    }
+
+    .faq p {
+      color: var(--mut);
+      margin-top: .5rem;
+      max-width: 64ch
+    }
+
+    footer {
+      padding: clamp(4.2rem, 8.5vw, 7.5rem) 0 3rem
+    }
+
+    footer h2 {
+      font-size: clamp(2.2rem, 8.2vw, 7.2rem);
+      max-width: none;
+      text-shadow: 0 0 40px var(--bg)
+    }
+
+    .fl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-top: 1.8rem
+    }
+
+    .fl a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+      transition: background .15s, color .15s
+    }
+
+    .fl a:hover {
+      background: var(--ink);
+      color: var(--bg)
+    }
+
+    .fm {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      padding-top: 1.3rem;
+      border-top: 1px solid var(--line);
+      color: var(--mut);
+      font-size: .9rem
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 16px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: .8rem 1.3rem;
+      border-radius: 99px;
+      font-weight: 600;
+      font-size: .9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+      z-index: 90
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0)
+    }
+
+    #cmd {
+      margin: 12vh auto auto;
+      width: min(560px, 92vw);
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: .6rem;
+      overflow: hidden
+    }
+
+    #cmd::backdrop,
+    #enq::backdrop {
+      background: rgba(0, 0, 0, .58);
+      backdrop-filter: blur(6px)
+    }
+
+    #cq {
+      width: 100%;
+      min-height: 50px;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font: 500 1.05rem Geist, sans-serif;
+      padding: 0 1rem;
+      outline: none
+    }
+
+    #cl {
+      list-style: none;
+      max-height: 50vh;
+      overflow: auto;
+      padding: .4rem
+    }
+
+    #cl button {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: 0;
+      min-height: 44px;
+      padding: 0 1rem;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 500
+    }
+
+    #cl button small {
+      color: var(--mut)
+    }
+
+    #cl button[aria-selected="true"] {
+      background: var(--ink);
+      color: var(--bg)
+    }
+
+    #cl button[aria-selected="true"] small {
+      color: inherit
+    }
+
+    #enq {
+      margin: auto;
+      width: min(480px, 92vw);
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 1.5rem
+    }
+
+    #enq h2 {
+      font-size: 1.45rem;
+      margin-bottom: 1rem
+    }
+
+    #enq form {
+      display: grid;
+      gap: .75rem
+    }
+
+    #enq label {
+      display: grid;
+      gap: .25rem;
+      font-size: .85rem;
+      color: var(--mut)
+    }
+
+    #enq label.chk {
+      display: flex;
+      color: var(--mut)
+    }
+
+    #enq input:not([type=checkbox]),
+    #enq textarea {
+      width: 100%;
+      min-height: 44px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: .55rem .8rem;
+      color: var(--ink);
+      font: inherit
+    }
+
+    #enq [data-st] {
+      min-height: 1.4em;
+      font-weight: 600;
+      color: var(--acct)
+    }
+
+    .sr {
+      position: absolute;
+      left: -9999px
+    }
+
+    html.loading {
+      overflow: hidden
+    }
+
+    .loading .hero h1 span b {
+      animation: none;
+      transform: translateY(105%)
+    }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.1rem;
+      cursor: pointer;
+      transition: transform .55s cubic-bezier(.7, 0, .2, 1), opacity .45s
+    }
+
+    #loader.out {
+      transform: translateY(-100%);
+      opacity: 0
+    }
+
+    .ld-brand {
+      font: 700 clamp(1.3rem, 3vw, 2rem) Unbounded, sans-serif;
+      letter-spacing: -.04em
+    }
+
+    .ld-bar {
+      width: min(240px, 60vw);
+      height: 3px;
+      background: var(--line);
+      border-radius: 99px;
+      overflow: hidden
+    }
+
+    .ld-bar b {
+      display: block;
+      height: 100%;
+      background: var(--acc);
+      transform: scaleX(0);
+      transform-origin: 0 50%
+    }
+
+    #botw {
+      position: fixed;
+      right: clamp(.7rem, 2.5vw, 1.8rem);
+      bottom: calc(.8rem + env(safe-area-inset-bottom, 0px));
+      z-index: 80;
+      width: clamp(64px, 7.5vw, 88px)
+    }
+
+    #bot {
+      display: block;
+      width: 100%;
+      background: none;
+      border: 0;
+      padding: 0;
+      touch-action: manipulation
+    }
+
+    #bot svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      animation: bob 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .3))
+    }
+
+    @keyframes bob {
+      50% {
+        transform: translateY(-4px)
+      }
+    }
+
+    #face,
+    #head {
+      transition: transform .14s ease-out
+    }
+
+    #head {
+      transform-origin: 50px 70px
+    }
+
+    .eye,
+    .hp,
+    .xp,
+    .sp {
+      transform-box: fill-box;
+      transform-origin: center
+    }
+
+    .eye {
+      fill: var(--acc);
+      transition: transform .08s
+    }
+
+    .hp,
+    .xp,
+    .sp {
+      display: none;
+      fill: none;
+      stroke: var(--acc);
+      stroke-width: 3;
+      stroke-linecap: round
+    }
+
+    .blink .eye {
+      transform: scaleY(.12)
+    }
+
+    .s-sleep .eye {
+      transform: scaleY(.18)
+    }
+
+    .s-happy .eye,
+    .s-hit .eye,
+    .s-dizzy .eye {
+      display: none
+    }
+
+    .s-happy .hp,
+    .s-hit .xp {
+      display: block
+    }
+
+    .s-dizzy .sp {
+      display: block;
+      animation: spin .7s linear infinite
+    }
+
+    .cheek {
+      fill: #ff8fa3;
+      opacity: 0;
+      transition: opacity .2s
+    }
+
+    .s-happy .cheek {
+      opacity: .9
+    }
+
+    .s-hit svg {
+      animation: shake .35s
+    }
+
+    .s-dizzy svg {
+      animation: shake .5s infinite
+    }
+
+    @keyframes shake {
+      20% {
+        transform: translateX(-5px) rotate(-4deg)
+      }
+
+      50% {
+        transform: translateX(5px) rotate(4deg)
+      }
+
+      80% {
+        transform: translateX(-3px)
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .bub {
+      position: absolute;
+      left: 50%;
+      bottom: 100%;
+      transform: translateX(-50%) scale(.6);
+      transform-origin: 50% 100%;
+      background: var(--ink);
+      color: var(--bg);
+      font: 600 .8rem Geist, sans-serif;
+      padding: .35rem .75rem;
+      border-radius: 99px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s
+    }
+
+    .bub.on {
+      opacity: 1;
+      transform: translateX(-50%) scale(1)
+    }
+
+    .hrt {
+      position: absolute;
+      top: 8%;
+      color: #ff6b8a;
+      font-size: 1.1rem;
+      pointer-events: none;
+      animation: hrt 1.1s ease-out forwards
+    }
+
+    @keyframes hrt {
+      to {
+        transform: translate(var(--dx, 0), -52px) scale(1.3);
+        opacity: 0
+      }
+    }
+
+    .flash {
+      animation: fl 1.4s ease-out
+    }
+
+    @keyframes fl {
+      25% {
+        box-shadow: 0 0 0 3px var(--c, var(--acc)), 0 0 70px var(--c, var(--acc))
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      #loader {
+        display: none
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important
+      }
+
+      html {
+        scroll-behavior: auto
+      }
+
+      [data-r] {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .evtag {
+      display: inline-block;
+      background: var(--acc);
+      color: var(--accink);
+      border-radius: 99px;
+      padding: .05rem .6rem;
+      font: 600 .72rem Geist, sans-serif;
+      vertical-align: middle;
+      margin-right: .3rem
+    }
+
+    .evd {
+      margin-top: .5rem
+    }
+
+    .evd summary {
+      cursor: pointer;
+      color: var(--acct);
+      font-weight: 600;
+      font-size: .88rem;
+      min-height: 32px;
+      display: flex;
+      align-items: center
+    }
+
+    .evd p {
+      color: var(--mut);
+      font-size: .9rem;
+      margin: .3rem 0 .6rem
+    }
+
+    .evd dl {
+      display: grid;
+      gap: .5rem;
+      margin-bottom: .4rem
+    }
+
+    .evd dt {
+      font-size: .75rem;
+      color: var(--mut)
+    }
+
+    .evd dd {
+      font-size: .9rem
+    }
+
+    .nextup {
+      padding: 2.5rem 0 0
+    }
+
+    .nx-h {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .nx-h h2 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem)
+    }
+
+    .nx {
+      display: grid;
+      gap: .8rem;
+      margin-top: 1.2rem;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr))
+    }
+
+    .nx-card {
+      text-align: left;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1.1rem;
+      display: grid;
+      gap: .3rem;
+      color: var(--ink);
+      transition: border-color .2s, transform .2s
+    }
+
+    .nx-card:hover {
+      border-color: var(--acc);
+      transform: translateY(-3px)
+    }
+
+    .nx-card small {
+      color: var(--acct);
+      font-weight: 600
+    }
+
+    .nx-card b {
+      font: 700 1.05rem Unbounded, sans-serif;
+      letter-spacing: -.03em
+    }
+
+    .nx-card span {
+      color: var(--mut);
+      font-size: .88rem
+    }
+
+    .acct {
+      min-height: 44px;
+      padding: 0 1rem;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: .88rem;
+      max-width: 9.5rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transition: background .15s, color .15s
+    }
+
+    .acct:hover {
+      background: var(--ink);
+      color: var(--bg)
+    }
+
+    .dlg {
+      margin: auto;
+      width: min(480px, 92vw);
+      max-height: 92vh;
+      overflow: auto;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 1.5rem
+    }
+
+    .dlg::backdrop {
+      background: rgba(0, 0, 0, .55);
+      backdrop-filter: blur(6px)
+    }
+
+    .dlg h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem
+    }
+
+    .dlg form {
+      display: grid;
+      gap: .8rem
+    }
+
+    .dlg label {
+      display: grid;
+      gap: .25rem;
+      font-size: .85rem;
+      color: var(--mut)
+    }
+
+    .dlg label.chk {
+      display: flex
+    }
+
+    .dlg input:not([type=checkbox]),
+    .dlg select {
+      width: 100%;
+      min-height: 46px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: .6rem .8rem;
+      color: var(--ink);
+      font: inherit
+    }
+
+    .dlg [data-st] {
+      min-height: 1.4em;
+      font-weight: 600;
+      color: var(--acct)
+    }
+
+    .dlg .tabs2 {
+      display: flex;
+      gap: .4rem;
+      margin-bottom: 1rem
+    }
+
+    .dlg .tabs2 button {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: transparent;
+      font-weight: 600
+    }
+
+    .dlg .tabs2 [aria-selected="true"] {
+      background: var(--ink);
+      color: var(--bg)
+    }
+
+    .dlg h3 {
+      font-size: 1.05rem;
+      margin: 1.2rem 0 .5rem
+    }
+
+    .dlg ul {
+      list-style: none;
+      display: grid;
+      gap: .5rem
+    }
+
+    .dlg li {
+      display: flex;
+      justify-content: space-between;
+      gap: .6rem;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: .6rem .8rem;
+      font-size: .9rem
+    }
+
+    .dlg li small {
+      color: var(--mut);
+      display: block
+    }
+
+    .dlg details {
+      border-top: 1px solid var(--line);
+      padding: .6rem 0
+    }
+
+    .dlg summary {
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 40px;
+      display: flex;
+      align-items: center
+    }
+
+    .dlg .mini {
+      min-height: 36px;
+      padding: 0 .8rem;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: transparent;
+      font-size: .82rem
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="prog"></div>
+  <noscript>
+    <style>
+      #loader {
+        display: none
+      }
+
+      html.loading {
+        overflow: auto
+      }
+    </style>
+  </noscript>
+  <div id="loader" aria-hidden="true" title="Click to skip">
+    <div class="ld-brand">InteractUp®</div>
+    <div class="ld-bar"><b></b></div>
+  </div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <canvas id="map" aria-hidden="true"></canvas>
+
+  <div id="notice">Live now: Mon &amp; Wed Fluency Chapters + InteractUp Nexus 2026 initiatives are open.</div>
+
+  <header>
+    <div class="bar">
+      <a class="brand" href="#hero"><img src="https://interactup.in/assets/images/logo.png" alt="" width="26"
+          height="26">InteractUp®</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#programmes">Programmes</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#leadership">Team</a></li>
+          <li><a href="#tools">Speak Booth</a></li>
+          <li><a href="#audits">Audits</a></li>
+          <li><a href="#for-you">Spaces</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="acct" id="acct" type="button" aria-haspopup="dialog">Sign in</button>
+        <button class="kbtn" id="kbtn" type="button" aria-label="Open quick navigation">Menu <kbd>Ctrl K</kbd></button>
+        <button class="icon-btn" id="theme" type="button" aria-label="Toggle theme" aria-pressed="true">
+          <svg class="moon" viewBox="0 0 24 24">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" />
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero" id="hero">
+      <div class="wrap" style="width:100%">
+        <div class="hero-col">
+          <div class="eyebrow"><i></i><span id="hero-eyebrow">National Youth Leadership NGO · 45+ Campuses</span></div>
+          <h1><span><b>Where</b></span><span><b>ambition meets</b></span><span><b>execution.</b></span></h1>
+        </div>
+        <div class="hero-row">
+          <div>
+            <div class="tabs" role="tablist" aria-label="I am a">
+              <button class="tab" role="tab" id="tab-student" data-k="student" aria-controls="lead">Student</button>
+              <button class="tab" role="tab" id="tab-college" data-k="college" aria-controls="lead">College</button>
+              <button class="tab" role="tab" id="tab-partner" data-k="partner" aria-controls="lead">Brand or
+                partner</button>
+              <button class="tab" role="tab" id="tab-founder" data-k="founder" aria-controls="lead">Founder</button>
+            </div>
+            <p class="lead" id="lead" role="tabpanel" aria-live="polite"></p>
+            <div class="hero-ctas">
+              <a class="cta" id="cta" href="#tools"></a>
+              <a class="btn ghost" data-wa href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank"
+                rel="noopener">Join official WhatsApp</a>
+            </div>
+          </div>
+          <p class="hint">Hover any orbiting programme to pause &amp; jump, or tap a glowing city on the live India
+            network.</p>
+        </div>
+        <div id="orb-layer" aria-label="Programmes quick navigation"></div>
+      </div>
+    </div>
+
+    <div class="mq" aria-hidden="true">
+      <div>
+        <span>Fluency Chapters</span><span>Connect Circle</span><span>Startup Lab</span><span>Global
+          Delegates</span><span>Live Audits</span>
+        <span>Fluency Chapters</span><span>Connect Circle</span><span>Startup Lab</span><span>Global
+          Delegates</span><span>Live Audits</span>
+      </div>
+    </div>
+
+    <section class="nextup" id="nextup" hidden aria-label="Upcoming events">
+      <div class="wrap">
+        <div class="nx-h">
+          <h2>Next up</h2><button class="btn ghost" type="button" id="nx-all">See all events and competitions</button>
+        </div>
+        <div class="nx" id="nx-l"></div>
+      </div>
+    </section>
+    <section class="imp" id="impact" aria-label="InteractUp at a glance">
+      <div class="wrap">
+        <div class="stats">
+          <div class="stat"><b class="cnt" data-n="6000" data-s="+">6,000+</b><span>community members across
+              India</span></div>
+          <div class="stat"><b class="cnt" data-n="45" data-s="+">45+</b><span>campus chapters</span></div>
+          <div class="stat"><b class="cnt" data-n="120" data-s="+">120+</b><span>speaking &amp; debate showcases</span>
+          </div>
+          <div class="stat"><b class="cnt" data-n="13" data-s="+">13+</b><span>specialised ecosystems</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="announcements" style="padding-top:1rem;padding-bottom:2rem">
+      <div class="wrap">
+        <div data-r>
+          <p class="k">Live community console</p>
+          <h2 style="font-size:clamp(1.6rem,3.2vw,2.6rem)">What’s active this week.</h2>
+        </div>
+        <div class="ann-grid" id="ann-list" data-r></div>
+      </div>
+    </section>
+
+    <section id="programmes">
+      <div class="wrap">
+        <div data-r>
+          <h2>A national NGO for young people who build.</h2>
+          <p class="sub">100% free for students across Engineering, Medical, Law, Management, Commerce &amp;
+            Arts—connecting talent with institutions, mentors and real industry execution.</p>
+        </div>
+        <div class="bento">
+          <article class="panel b1" id="fluency" style="--c:#ff5a3c" data-r>
+            <div class="bento-top"><i></i><span class="bento-num">01 · SPEAK</span></div>
+            <div>
+              <h3>Fluency Chapters</h3>
+              <p>Weekly certified fluency batches guided by Mrs. Shweta Shukla, JAM 2.0 clashes, Mock Press simulations
+                and Turncoat debates that dissolve stage anxiety.</p>
+            </div>
+          </article>
+          <article class="panel b2" id="connect" style="--c:#ffb300" data-r>
+            <div class="bento-top"><i></i><span class="bento-num">02 · CONNECT</span></div>
+            <div>
+              <h3>Connect Circle</h3>
+              <p>Warm peer circles and small-group networking with working professionals—built around honest Q&amp;A, CV
+                reviews, referrals and mental wellbeing.</p>
+            </div>
+          </article>
+          <article class="panel b3" id="startup" style="--c:#3ddc97" data-r>
+            <div class="bento-top"><i></i><span class="bento-num">03 · BUILD</span></div>
+            <div>
+              <h3>Startup Lab</h3>
+              <p>Turn campus concepts into tested ventures via Blueprint Syndicate, 50k Sprint pitching, co-founder
+                matchmaking and operator critiques.</p>
+            </div>
+          </article>
+          <article class="panel b4" id="delegates" style="--c:#ff8fb0" data-r>
+            <div class="bento-top"><i></i><span class="bento-num">04 · LEAD</span></div>
+            <div>
+              <h3>Global Delegates</h3>
+              <p>Monthly international youth conferences, civic leadership cohorts and cross-border delegation pathways
+                connecting Indian student leaders worldwide.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ecosystem-core">
+      <div class="wrap">
+        <div data-r>
+          <h2>Streaks that pause—never reset—and the committees behind them.</h2>
+          <p class="sub">Test InteractUp’s Streak Rewards Ladder or inspect the three National Core Committees.</p>
+        </div>
+        <div class="core-grid">
+          <article class="panel" data-r>
+            <p class="k">Streak rewards simulator</p>
+            <h3 style="margin:.4rem 0 .6rem;font-size:1.45rem">Progress stays locked on loss</h3>
+            <p style="color:var(--mut);font-size:.92rem">Win showcases to climb from Bronze 2 to Gold 1. A loss pauses
+              your streak without erasing earned tiers.</p>
+            <div class="ladder" id="ladder"></div>
+            <div class="st-log" id="st-log" aria-live="polite"></div>
+            <div class="row" style="justify-content:flex-start">
+              <button class="btn" id="st-win" type="button">Win match</button>
+              <button class="btn ghost" id="st-loss" type="button">Simulate loss</button>
+              <button class="btn ghost" id="st-rst" type="button">Reset</button>
+            </div>
+          </article>
+          <article class="panel" data-r>
+            <p class="k">National Core Committees</p>
+            <div class="chips" id="com-chips" role="group" aria-label="National Core Committees"></div>
+            <div class="com-box" id="com-box" aria-live="polite"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <div data-r>
+          <h2>Live Experience Gallery.</h2>
+          <p class="sub">InspireTalks, Mock Press grillings, JAM 2.0 Reels and city meetups—managed directly from the
+            InteractUp CMS.</p>
+        </div>
+        <div class="chips" id="gal-f" role="group" aria-label="Filter gallery"></div>
+        <div class="gal-grid" id="gal-l"></div>
+      </div>
+    </section>
+
+    <section id="initiatives">
+      <div class="wrap">
+        <div data-r>
+          <h2>Thirteen ecosystems. Direct application.</h2>
+          <p class="sub">Filter by what you want to grow and apply straight into any circle or collective.</p>
+        </div>
+        <div class="chips" id="in-f" role="group" aria-label="Filter initiatives"></div>
+        <div class="ini" id="in-l"></div>
+      </div>
+    </section>
+
+    <section id="leadership">
+      <div class="wrap">
+        <div data-r>
+          <h2>Leadership, volunteer charter &amp; citations.</h2>
+          <p class="sub">Meet the 2026–27 National Core Committee, explore volunteer privileges, or view verified
+            community appreciations.</p>
+        </div>
+        <div class="chips" id="ld-tabs" role="group" aria-label="Leadership views"></div>
+        <div id="ld-body" data-r></div>
+      </div>
+    </section>
+
+    <section id="network">
+      <div class="wrap">
+        <div data-r>
+          <h2>Ten cities, one network.</h2>
+          <p class="sub">Choose a city to see what runs there. Delhi NCR is national headquarters.</p>
+        </div>
+        <div class="net">
+          <div class="panel" data-r>
+            <svg viewBox="40 10 460 510" aria-hidden="true">
+              <path
+                d="M180,35 L215,32 L245,55 L268,90 L248,118 L272,140 L318,162 L352,168 L385,158 L415,175 L438,165 L452,186 L432,212 L408,225 L380,222 L352,248 L332,285 L292,318 L268,360 L246,418 L224,470 L205,492 L188,465 L172,418 L158,368 L142,320 L125,278 L104,252 L82,228 L104,204 L128,192 L122,162 L144,132 L156,92 Z"
+                fill="none" stroke="var(--line)" stroke-width="1.6" />
+              <g id="mc" stroke="var(--acc)" stroke-width="1.2" stroke-opacity=".7"></g>
+              <circle class="halo" id="halo" cx="205" cy="150" r="7" fill="var(--acc)" />
+              <g id="mn"></g>
+            </svg>
+          </div>
+          <div class="panel" data-r>
+            <div class="dos" id="dos" aria-live="polite"></div>
+            <ul class="chips" id="chips" aria-label="Cities"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="wrap">
+        <div data-r>
+          <h2>Two tools to use today.</h2>
+        </div>
+        <div class="tools">
+          <article class="panel tool" data-r>
+            <p class="k">For colleges</p>
+            <h3>Delhi immersion estimator</h3>
+            <p>An illustrative planning estimate for a campus cohort visiting New Delhi.</p>
+            <div class="field"><label for="co">Cohort size <span><output id="coO" for="co">40</output>
+                  students</span></label><input id="co" type="range" min="20" max="100" step="5" value="40"></div>
+            <div class="field"><label for="dy">Duration <span><output id="dyO" for="dy">4</output>
+                  days</span></label><input id="dy" type="range" min="2" max="7" step="1" value="4"></div>
+            <div class="out">
+              <div><span>Per student</span><output id="ps"></output></div>
+              <div><span>Total</span><output id="tt"></output></div>
+            </div>
+            <ol class="it" id="it"></ol>
+            <button class="btn full" id="cp" type="button">Copy brief</button>
+          </article>
+
+          <article class="panel tool" id="booth" data-r>
+            <p class="k">For students · Stage Anxiety Annihilator</p>
+            <h3>30-second speak booth</h3>
+            <div class="chips" id="sb-modes" role="group" aria-label="Speaking mode" style="margin-top:.5rem"></div>
+            <p class="q"><span id="pr"></span><span class="mode-badge" id="mode-cue" hidden>FLIP SIDES NOW!</span></p>
+            <div class="ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="tr" cx="60" cy="60" r="52" />
+                <circle class="pr" id="tc" cx="60" cy="60" r="52" />
+              </svg>
+              <output id="tx" role="timer">30</output>
+            </div>
+            <div class="row">
+              <button class="btn" id="go" type="button">Start</button>
+              <button class="btn ghost" id="rs" type="button">Reset</button>
+              <button class="btn ghost" id="np" type="button">New prompt</button>
+            </div>
+            <div class="mic">
+              <label class="chk"><input type="checkbox" id="mic-on">Analyse my speech live with my microphone</label>
+              <canvas id="mic-wave" aria-hidden="true"></canvas>
+              <p class="note" id="mic-note">Runs in your browser with live captions. InteractUp stores nothing.</p>
+              <p class="note" id="mic-tx" style="color:var(--ink)"></p>
+              <div class="m4" id="mic-res" hidden aria-live="polite">
+                <div><b id="m-f">--</b><span>Fluency score</span></div>
+                <div><b id="m-r">--</b><span>Topic relevance</span></div>
+                <div><b id="m-p">--</b><span>Pace (words/min)</span></div>
+                <div><b id="m-w">--</b><span>Filler words</span></div>
+              </div>
+              <div class="li-box" id="li-box" hidden>
+                <pre id="li-text"></pre>
+                <button class="btn ghost" id="li-copy" type="button">Copy LinkedIn Win Post</button>
+              </div>
+            </div>
+            <fieldset>
+              <legend>Self-check <span id="sc">0 of 3</span></legend>
+              <label class="chk"><input type="checkbox" class="rb">One clear claim in the first five seconds</label>
+              <label class="chk"><input type="checkbox" class="rb">A point, a concrete example, a crisp close</label>
+              <label class="chk"><input type="checkbox" class="rb">Steady pace with minimal filler words</label>
+            </fieldset>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="audits">
+      <div class="wrap">
+        <div data-r>
+          <h2>Live projects and audits.</h2>
+          <p class="sub">Trained student teams executing real field work across six tracks for brands, enterprises and
+            campuses.</p>
+        </div>
+        <div class="track-bar" id="tr-chips" data-r role="group" aria-label="Preview a live project track"></div>
+        <div class="panel track-preview" id="tr-prev" data-r></div>
+        <table data-r>
+          <caption>Audit and research services</caption>
+          <thead>
+            <tr>
+              <th scope="col">Project</th>
+              <th scope="col">Who it’s for</th>
+              <th scope="col">Format</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Mystery audits</th>
+              <td data-l="For">Retail brands and trained student auditors</td>
+              <td data-l="Format">On-site customer-experience scoring and report</td>
+            </tr>
+            <tr>
+              <th scope="row">Fixed asset audits</th>
+              <td data-l="For">Enterprises and commerce cohorts</td>
+              <td data-l="Format">Verification and tagging sprint</td>
+            </tr>
+            <tr>
+              <th scope="row">Stock audits</th>
+              <td data-l="For">Multi-city outlets and field teams</td>
+              <td data-l="Format">Scheduled inventory reconciliation</td>
+            </tr>
+            <tr>
+              <th scope="row">Market research</th>
+              <td data-l="For">Consumer brands and research fellows</td>
+              <td data-l="Format">Primary field interviews and synthesis</td>
+            </tr>
+            <tr>
+              <th scope="row">Campus activation</th>
+              <td data-l="For">Brands launching to young audiences</td>
+              <td data-l="Format">Outreach, product launches and awareness drives across 45+ campuses</td>
+            </tr>
+            <tr>
+              <th scope="row">Corporate collaborations</th>
+              <td data-l="For">Companies and organisers</td>
+              <td data-l="Format">Custom collaborations, case leagues and managed competitions</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="for-you">
+      <div class="wrap">
+        <div data-r>
+          <h2>Built for every side of the table.</h2>
+          <p class="sub">Choose who you are. Each space has an interactive tool built for it, synced with the hero tabs.
+          </p>
+        </div>
+        <div class="fy" data-r>
+          <div class="fy-tabs" role="tablist" aria-label="Choose your space" aria-orientation="vertical">
+            <button type="button" role="tab" id="fy-t0" aria-controls="fy-p0"><b>Students</b><small>and young
+                professionals</small></button>
+            <button type="button" role="tab" id="fy-t1" aria-controls="fy-p1"><b>Colleges</b><small>and
+                institutions</small></button>
+            <button type="button" role="tab" id="fy-t2" aria-controls="fy-p2"><b>Brands</b><small>and
+                companies</small></button>
+            <button type="button" role="tab" id="fy-t3" aria-controls="fy-p3"><b>Communities</b><small>and
+                entrepreneurs</small></button>
+          </div>
+          <div>
+            <div class="panel fy-p" id="fy-p0" role="tabpanel" aria-labelledby="fy-t0">
+              <p class="k">Find your perfect circle · 3-step matcher</p>
+              <h3 id="qz-title">Step 1 of 3 — What describes you best?</h3>
+              <div class="quiz-prog" aria-hidden="true"><b id="qz-bar" style="width:33%"></b></div>
+              <div class="chips" id="qz-opts" role="group" aria-label="Quiz options"></div>
+              <div class="res" id="qz-res" hidden aria-live="polite"></div>
+              <div class="row" style="justify-content:flex-start;margin-top:1rem">
+                <button class="btn" data-enq="student" type="button">Get matched to a chapter</button>
+                <button class="btn ghost" id="qz-rst" type="button" hidden>Retake quiz</button>
+              </div>
+            </div>
+
+            <div class="panel fy-p" id="fy-p1" role="tabpanel" aria-labelledby="fy-t1" hidden>
+              <p class="k">Chapter launch planner</p>
+              <h3>Plan a chapter for your campus</h3>
+              <div class="field"><label for="cl-n">Students on campus <span><output id="cl-nO"
+                      for="cl-n">900</output></span></label><input id="cl-n" type="range" min="300" max="6000"
+                  step="300" value="900"></div>
+              <div class="out">
+                <div><span>Suggested chapter teams</span><output id="cl-t"></output></div>
+                <div><span>Founding members</span><output id="cl-m"></output></div>
+              </div>
+              <p class="note">Planning model: one team of ~15 members per 300 students, led by one faculty mentor.</p>
+              <ul class="ben" aria-label="Partner college benefits">
+                <li>Campus competitions</li>
+                <li>R&amp;D integration</li>
+                <li>Campus live projects</li>
+                <li>Internship pathways</li>
+                <li>International delegation exposure</li>
+                <li>Delhi immersion programmes</li>
+              </ul>
+              <ol class="it">
+                <li>Step 1 — Align with a faculty lead</li>
+                <li>Step 2 — Onboard office-bearers and teams</li>
+                <li>Step 3 — Launch with an open speaking session</li>
+                <li>Step 4 — Report outcomes every term</li>
+              </ol>
+              <div class="row" style="justify-content:flex-start;margin-top:1.1rem">
+                <button class="btn" data-enq="college" type="button">Request a partnership</button>
+                <button class="btn ghost" id="cl-cp" type="button">Copy brief</button>
+                <a class="btn ghost" href="#tools">Try the Delhi estimator</a>
+              </div>
+            </div>
+
+            <div class="panel fy-p" id="fy-p2" role="tabpanel" aria-labelledby="fy-t2" hidden>
+              <p class="k">Audit proposal builder</p>
+              <h3>Scope a field project</h3>
+              <fieldset class="svc">
+                <legend>Services</legend>
+                <label class="chk"><input type="checkbox" class="sv" value="Mystery audits" checked>Mystery
+                  audits</label>
+                <label class="chk"><input type="checkbox" class="sv" value="Fixed asset audits">Fixed asset
+                  audits</label>
+                <label class="chk"><input type="checkbox" class="sv" value="Stock audits">Stock audits</label>
+                <label class="chk"><input type="checkbox" class="sv" value="Market research">Market research</label>
+                <label class="chk"><input type="checkbox" class="sv" value="Campus activation">Campus activation</label>
+                <label class="chk"><input type="checkbox" class="sv" value="Corporate collaboration">Corporate
+                  collaboration</label>
+              </fieldset>
+              <div class="field"><label for="br-c">Cities <span><output id="br-cO"
+                      for="br-c">3</output></span></label><input id="br-c" type="range" min="1" max="10" value="3">
+              </div>
+              <div class="field"><label for="br-o">Outlets per city <span><output id="br-oO"
+                      for="br-o">20</output></span></label><input id="br-o" type="range" min="5" max="100" step="5"
+                  value="20"></div>
+              <div class="out">
+                <div><span>Suggested field team</span><output id="br-a"></output></div>
+                <div><span>Coverage</span><output id="br-v"></output></div>
+              </div>
+              <p class="note">Assumes ~6 outlets per auditor per round. Final scope is tailored with our Corporate
+                Committee.</p>
+              <div class="row" style="justify-content:flex-start">
+                <button class="btn" data-enq="brand" type="button">Request a proposal</button>
+                <button class="btn ghost" id="br-cp" type="button">Copy brief</button>
+              </div>
+            </div>
+
+            <div class="panel fy-p" id="fy-p3" role="tabpanel" aria-labelledby="fy-t3" hidden>
+              <p class="k">Event hub</p>
+              <h3>What’s happening near you</h3>
+              <div class="chips" id="ev-f" role="group" aria-label="Event type"></div>
+              <div id="ev-l"></div>
+              <div class="row" style="justify-content:flex-start;margin-top:1rem"><button class="btn ghost"
+                  data-enq="community" type="button">Host or partner on an event</button></div>
+              <p class="note" id="ev-note">Loading schedule…</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="jr-pin">
+        <div class="wrap">
+          <div class="jr-head" data-r>
+            <div>
+              <h2>One possible first year.</h2>
+              <p class="sub">Scroll to move through how a member grows from day one to national &amp; global stages.</p>
+            </div>
+          </div>
+          <div class="jr-bar" aria-hidden="true"><b id="jr-fill"></b></div>
+        </div>
+        <div class="jr-track" id="jr-track">
+          <article class="panel jr-card" style="--c:#ff5a3c">
+            <div><span class="m">Month 1</span>
+              <h3>Find your voice</h3>
+              <p>Join a Fluency Chapter, complete your first 30-second Speak Booth round and earn Bronze 2 on the Streak
+                Ladder.</p>
+            </div>
+          </article>
+          <article class="panel jr-card" style="--c:#ffb300">
+            <div><span class="m">Month 3</span>
+              <h3>Join the circle</h3>
+              <p>Sit down with mentors in Connect Circle and sharpen your CV and career direction in Mind Nutrients.</p>
+            </div>
+          </article>
+          <article class="panel jr-card" style="--c:#3ddc97">
+            <div><span class="m">Month 6</span>
+              <h3>Build &amp; audit</h3>
+              <p>Pitch in the 50k Sprint at Startup Lab or execute a multi-city corporate audit with real brand
+                deliverables.</p>
+            </div>
+          </article>
+          <article class="panel jr-card" style="--c:#ff8fb0">
+            <div><span class="m">Month 12</span>
+              <h3>Take it global</h3>
+              <p>Represent your campus at InteractUp International summits and mentor incoming chapter office-bearers.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="globe">
+      <div class="wrap">
+        <div data-r>
+          <h2>Global Delegates, in orbit.</h2>
+          <p class="sub">Drag the 3D globe to spin it, or pick a corridor from Delhi NCR.</p>
+        </div>
+        <div class="gb">
+          <div data-r>
+            <div class="panel" id="gl-info" aria-live="polite"></div>
+            <div class="chips" id="gl-chips" role="group" aria-label="Sample corridors"></div>
+          </div>
+          <div class="panel gcv" data-r><canvas id="globe3d"
+              aria-label="Interactive 3D globe showing corridors from Delhi"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div data-r>
+          <h2>Questions, answered.</h2>
+        </div>
+        <div class="faq" data-r>
+          <details>
+            <summary>How can I practise public speaking for free?</summary>
+            <p>Start with the 30-second Speak Booth above, then join weekly Fluency batches, JAM 2.0 debates, Mock Press
+              and international meets. Every student programme is 100% free.</p>
+          </details>
+          <details>
+            <summary>How does the Streak Rewards Ladder work?</summary>
+            <p>Competing in official speaking showcases moves you from Bronze 2 up to Gold 1. Unlike harsh streak apps,
+              a loss pauses your progression without resetting earned tiers.</p>
+          </details>
+          <details>
+            <summary>Can students and professionals anywhere join?</summary>
+            <p>Yes. Alongside 45+ campus chapters in India, InteractUp International and InteractUp Professionals run
+              online meets so members worldwide can speak, network and collaborate.</p>
+          </details>
+          <details>
+            <summary>How can a college or company partner with us?</summary>
+            <p>Colleges can launch an official chapter for competitions, internships and Delhi immersions. Companies can
+              scope pan-India mystery/stock/asset audits, research and campus activations using the builders above.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <h2>Reimagine. Build. Compete.</h2>
+      <p class="sub" style="margin-top:1.4rem;color:var(--ink)">Leadership programmes, national competitions,
+        entrepreneurship initiatives and international youth summits across India.</p>
+      <div class="fl">
+        <a data-wa href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener">WhatsApp
+          community</a>
+        <a href="https://www.linkedin.com/company/interactup/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/interactup/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/918383848516" target="_blank" rel="noopener">Message the team</a>
+        <a href="/admin">Admin CMS</a>
+      </div>
+      <div class="fm">
+        <button class="btn" data-enq="general" type="button">Contact the team</button>
+        <span>InteractUp is a registered national-level NGO.</span>
+        <span>© 2026 InteractUp · <a href="https://www.interactup.in" target="_blank" rel="noopener"
+            style="color:inherit">www.interactup.in</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="botw">
+    <div class="bub" id="bub" aria-hidden="true"></div>
+    <button id="bot" type="button" aria-label="Poke or pet the robot">
+      <svg viewBox="0 0 100 112" aria-hidden="true">
+        <ellipse cx="50" cy="108" rx="24" ry="3.5" fill="#000" opacity=".25" />
+        <g id="ant">
+          <path d="M50 18V8" stroke="#14120f" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="50" cy="6" r="4" fill="var(--acc)" stroke="#14120f" stroke-width="2" />
+        </g>
+        <ellipse class="arm" cx="24" cy="82" rx="5" ry="9" fill="#f4f0e8" stroke="#14120f" stroke-width="2.5" />
+        <ellipse class="arm" cx="76" cy="82" rx="5" ry="9" fill="#f4f0e8" stroke="#14120f" stroke-width="2.5" />
+        <rect x="30" y="70" width="40" height="30" rx="13" fill="#f4f0e8" stroke="#14120f" stroke-width="2.5" />
+        <circle cx="50" cy="85" r="4.5" fill="var(--acc)" stroke="#14120f" stroke-width="1.5" />
+        <g id="head">
+          <rect x="12" y="16" width="76" height="54" rx="24" fill="#f4f0e8" stroke="#14120f" stroke-width="2.5" />
+          <rect x="21" y="25" width="58" height="34" rx="16" fill="#171a20" />
+          <g id="face">
+            <circle class="eye" cx="38" cy="40" r="5.5" />
+            <circle class="eye" cx="62" cy="40" r="5.5" />
+            <path class="hp" d="M32 42q6-9 12 0M56 42q6-9 12 0" />
+            <path class="xp" d="M33 35l10 10M43 35l-10 10M57 35l10 10M67 35l-10 10" />
+            <circle class="sp" cx="38" cy="40" r="5" stroke-dasharray="14 8" />
+            <circle class="sp" cx="62" cy="40" r="5" stroke-dasharray="14 8" />
+            <circle class="cheek" cx="29" cy="50" r="3.5" />
+            <circle class="cheek" cx="71" cy="50" r="3.5" />
+            <path id="mouth" d="M45 50q5 3 10 0" fill="none" stroke="var(--acc)" stroke-width="2.5"
+              stroke-linecap="round" />
+          </g>
+        </g>
+      </svg>
+    </button>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="enq" aria-labelledby="enq-h">
+    <form>
+      <h2 id="enq-h"></h2>
+      <label>Name<input name="name" required maxlength="120" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+      <label data-lead>Phone (optional)<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+      <label><span id="enq-org">Organisation</span><input name="org" maxlength="160"
+          autocomplete="organization"></label>
+      <label data-lead>Message<textarea name="message" rows="3" maxlength="2000"></textarea></label>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <label class="chk" data-lead><input type="checkbox" name="consent" required>I agree that InteractUp may contact me
+        about this request.</label>
+      <p data-st role="status"></p>
+      <div class="row" style="justify-content:flex-start"><button class="btn" type="submit">Send</button><button
+          class="btn ghost" type="button" data-close>Close</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="auth" class="dlg" aria-labelledby="auth-h">
+    <h2 id="auth-h">Your InteractUp account</h2>
+    <div class="tabs2" role="tablist"><button type="button" role="tab" id="t-in" aria-selected="true">Sign
+        in</button><button type="button" role="tab" id="t-up" aria-selected="false">Create account</button></div>
+    <form id="authf"><label data-up hidden>Full name<input name="name" maxlength="120" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+      <label>Password<input name="password" type="password" required minlength="8" maxlength="128"
+          autocomplete="current-password"></label>
+      <label class="chk" data-up hidden><input type="checkbox" name="consent">I agree that InteractUp stores my details
+        to run my account and RSVPs.</label>
+      <p data-st role="status"></p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn" type="submit">Continue</button><button
+          class="btn ghost" type="button" data-close>Close</button></div>
+      <p class="note" id="auth-hint">Forgot your password? <a href="https://wa.me/918383848516" target="_blank"
+          rel="noopener" style="color:var(--acct)">Message the team</a> and they will reset it.</p>
+    </form>
+  </dialog>
+  <dialog id="me" class="dlg" aria-labelledby="me-h">
+    <h2 id="me-h">My space</h2>
+    <form id="mef"><label>Name<input name="name" required maxlength="120"></label><label>College or organisation<input
+          name="college" maxlength="160"></label><label>Email<input name="email" disabled></label>
+      <p data-st role="status"></p><button class="btn" type="submit">Save profile</button>
+    </form>
+    <h3>My events and competitions</h3>
+    <ul id="me-rsvps"></ul>
+    <h3>My enquiries</h3>
+    <ul id="me-leads"></ul>
+    <details>
+      <summary>Change password</summary>
+      <form id="pwf"><label>Current password<input name="current" type="password" required
+            autocomplete="current-password"></label><label>New password (8+ characters)<input name="next"
+            type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+        <p data-st role="status"></p><button class="btn ghost" type="submit">Update password</button>
+      </form>
+    </details>
+    <details>
+      <summary>Delete my account</summary>
+      <form id="delf">
+        <p class="note">This removes your account and RSVPs. Enquiries you sent stay with the team but are no longer
+          linked to you.</p><label>Confirm with your password<input name="password" type="password" required
+            autocomplete="current-password"></label>
+        <p data-st role="status"></p><button class="btn ghost" type="submit">Delete my account</button>
+      </form>
+    </details>
+    <div style="display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap"><button class="btn" type="button"
+        id="signout">Sign out</button><button class="btn ghost" type="button" data-close>Close</button></div>
+  </dialog>
+  <dialog id="cmd" aria-label="Quick navigation">
+    <label class="sr" for="cq">Jump to</label>
+    <input id="cq" type="text" placeholder="Jump to a section, space or action…" autocomplete="off" role="combobox"
+      aria-expanded="true" aria-controls="cl">
+    <ul id="cl" role="listbox"></ul>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script>
+    addEventListener("DOMContentLoaded", () => {
+      "use strict";
+      const CFG = {
+        rate: 1700, discount: .08, discountFrom: 60, timer: 30, ringLen: 2 * Math.PI * 52, toastMs: 2400,
+        scale: .75, scaleSmall: .5, smallPx: 700, loadMs: 650,
+        net: { step: 8, dpr: 1.75, near2: 11000, hubHit: 24, gate: .65, wave: .38, orbit: .14 },
+        robot: { look: 4.5, tilt: 8, petDist: 90, happyMs: 1500, hitMs: 600, hitWindow: 1800, dizzyHits: 4, sleepMs: 9000, blinkMs: 2600 },
+        teamPer: 300, teamSize: 15, perAuditor: 6, focusFrames: 70, globe: { dots: 1500, spin: .0016, drag: .006 }
+      };
+
+      const AUD = {
+        student: ["Public speaking stages, campus chapters and live corporate audits for students ready to build real work beyond the classroom.", "Try the 30-second speak booth", "#tools"],
+        college: ["Set up structured campus chapters and run curated 2–7 day university immersion programmes in New Delhi.", "Estimate a Delhi immersion", "#tools"],
+        partner: ["Commission trained multi-city student teams for mystery audits, fixed asset audits, stock audits and field market research.", "Browse the audits", "#audits"],
+        founder: ["Bring early ideas into Startup Lab, pressure-test them with peers in Connect Circle and sharpen your pitch under real time limits.", "Explore Startup Lab", "#programmes"]
+      };
+
+      const HUBS = [
+        ["Delhi NCR", "National headquarters", 205, 150, "University immersion, national summits and HQ coordination", "In-person cohorts and flagship conclaves"],
+        ["Chandigarh", "Active hub", 186, 112, "Fluency Chapters and debate circles", "Weekly campus workshops"],
+        ["Jaipur", "Active hub", 168, 192, "Public speaking and youth leadership", "Monthly rhetoric showcases"],
+        ["Ahmedabad", "Active hub", 122, 245, "Startup Lab and founder dialogues", "Small-group validation sprints"],
+        ["Mumbai", "Active hub", 138, 315, "Mystery audits and corporate projects", "Field execution and peer circles"],
+        ["Pune", "Active hub", 158, 344, "Connect Circle and campus clubs", "Bi-weekly mentorship mixers"],
+        ["Hyderabad", "Active hub", 222, 356, "Startup Lab and market research", "Field sprints and pitch sessions"],
+        ["Bengaluru", "Active hub", 198, 422, "Startup Lab and product thinking", "Builder meetups and demo nights"],
+        ["Kolkata", "Active hub", 332, 262, "Debate showcases and civic forums", "Inter-college speaking leagues"],
+        ["Guwahati", "Active hub", 404, 192, "North-East youth leadership and fluency", "Regional chapters and community meets"]
+      ];
+
+      const DAYS = [
+        "Arrival, orientation and icebreaker debate circle", "Industry visit and operator Q&A",
+        "Delhi innovation and civic walkthrough", "Live team sprint, critique and pitches",
+        "Startup ecosystem visit and roundtable", "Reflection workshop and networking evening",
+        "Closing session, debrief and departure"
+      ];
+
+      const MODE_PROMPTS = {
+        "Impromptu": [
+          "Explain why public speaking still separates strong candidates after a technical interview.",
+          "Pitch a one-day campus experiment that brings students and local founders to the same table.",
+          "You have thirty seconds with a brand manager: why partner with InteractUp?"
+        ],
+        "Turncoat (15s flip)": [
+          "Should Indian universities replace 25% of lecture hours with live corporate projects? Argue FOR first, then FLIP against at 15s.",
+          "Is AI making formal speaking skills obsolete or twice as valuable? Argue one side, then FLIP at 15s."
+        ],
+        "Mock Press": [
+          "A sceptical dean asks why student teams belong in retail mystery audits. Answer like a chapter lead under press fire.",
+          "Your startup lost 30% of pilot users in week two. Address the press room with clarity and next steps."
+        ]
+      };
+
+      const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+      const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const svg = (t, a) => { const e = document.createElementNS("http://www.w3.org/2000/svg", t); for (const k in a) e.setAttribute(k, a[k]); return e };
+      const inr = n => "₹" + n.toLocaleString("en-IN"), root = document.documentElement;
+      const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+      const toast = (() => { const el = $("#toast"); let t; return m => { el.textContent = m; el.classList.add("show"); clearTimeout(t); t = setTimeout(() => el.classList.remove("show"), CFG.toastMs) } })();
+      const copy = async t => { try { await navigator.clipboard.writeText(t); toast("Copied to clipboard") } catch { toast("Copy blocked. Select text manually.") } };
+      const jump = (sel, flash) => { const t = $(sel); if (!t) return; t.scrollIntoView({ behavior: "smooth", block: flash ? "center" : "start" }); if (flash) { t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash") } };
+      const chipGroup = (box, items, onPick, first = 0) => {
+        box.replaceChildren();
+        const bs = items.map((t, i) => {
+          const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = t;
+          b.onclick = () => { bs.forEach((x, j) => x.setAttribute("aria-pressed", j === i)); onPick(i) };
+          box.append(b); return b;
+        });
+        bs[first]?.click(); return bs;
+      };
+
+      $$(".brand img").forEach(i => { const f = () => i.remove(); i.addEventListener("error", f); if (i.complete && !i.naturalWidth) f() });
+
+      /* Theme */
+      (() => {
+        const btn = $("#theme");
+        let s = null; try { s = localStorage.getItem("iu-theme") } catch { }
+        const set = t => { root.dataset.theme = t; btn.setAttribute("aria-pressed", t === "dark"); try { localStorage.setItem("iu-theme", t) } catch { } dispatchEvent(new Event("themechange")) };
+        root.dataset.theme = s || "dark"; btn.setAttribute("aria-pressed", root.dataset.theme === "dark");
+        btn.addEventListener("click", () => set(root.dataset.theme === "dark" ? "light" : "dark"));
+      })();
+
+      /* Hero tabs + Audience Spaces sync */
+      const fyTabs = $$(".fy-tabs button"), fyPanes = $$(".fy-p");
+      const pickFy = (i, focus) => {
+        fyTabs.forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; fyPanes[j].hidden = j !== i });
+        if (focus) fyTabs[i].focus();
+      };
+      fyTabs.forEach((b, i) => {
+        b.onclick = () => pickFy(i);
+        b.onkeydown = e => { const d = { ArrowDown: 1, ArrowUp: -1, ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pickFy((i + d + 4) % 4, true) } };
+      });
+      pickFy(0);
+
+      (() => {
+        const tabs = $$(".tab"), lead = $("#lead"), cta = $("#cta");
+        const HERO_MAP = { student: 0, college: 1, partner: 2, founder: 3 };
+        let init = true;
+        const pick = (k, f) => {
+          tabs.forEach(b => { const on = b.dataset.k === k; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on) { lead.setAttribute("aria-labelledby", b.id); if (f) b.focus() } });
+          pickFy(HERO_MAP[k]);
+          const [a, c, h] = AUD[k];
+          if (init) { init = false; lead.textContent = a; cta.textContent = c; cta.href = h; return }
+          lead.classList.add("swap");
+          setTimeout(() => { lead.textContent = a; cta.textContent = c; cta.href = h; lead.classList.remove("swap") }, 140);
+        };
+        tabs.forEach((b, i) => {
+          b.addEventListener("click", () => pick(b.dataset.k));
+          b.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length].dataset.k, true) });
+        });
+        pick("student");
+      })();
+
+      /* Reveal, Spotlight, Magnetic, Progress, Count-up */
+      (() => {
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { threshold: .08 });
+        $$("[data-r]").forEach(e => io.observe(e));
+
+        const fine = matchMedia("(pointer:fine)").matches;
+        document.addEventListener("pointermove", e => {
+          const p = e.target.closest(".panel"); if (!p) return;
+          const r = p.getBoundingClientRect();
+          p.style.setProperty("--mx", e.clientX - r.left + "px"); p.style.setProperty("--my", e.clientY - r.top + "px");
+        }, { passive: true });
+        if (fine) $$(".bento .panel").forEach(p => {
+          p.addEventListener("pointermove", e => { const r = p.getBoundingClientRect(), rx = ((e.clientY - r.top) / r.height - .5) * -5, ry = ((e.clientX - r.left) / r.width - .5) * 5; p.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)` });
+          p.addEventListener("pointerleave", () => { p.style.transform = "" });
+        });
+        if (fine) $$(".cta,.btn").forEach(b => {
+          b.addEventListener("pointermove", e => { if (b.disabled) return; const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .28}px)` });
+          b.addEventListener("pointerleave", () => { b.style.transform = "" });
+        });
+
+        const prog = $("#prog");
+        const onScroll = () => { const m = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${m > 0 ? scrollY / m : 0})` };
+        addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+        const co = new IntersectionObserver(es => es.forEach(e => {
+          if (!e.isIntersecting) return; co.unobserve(e.target);
+          const el = e.target, n = +el.dataset.n, t0 = performance.now();
+          const f = t => { const p = Math.min((t - t0) / 1200, 1); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))).toLocaleString("en-IN") + el.dataset.s; if (p < 1) requestAnimationFrame(f) };
+          if (!reduce) requestAnimationFrame(f);
+        }));
+        $$(".cnt").forEach(e => { if (!reduce) e.textContent = "0"; co.observe(e) });
+      })();
+
+      /* Live CMS Content */
+      const DEFAULT_CMS = {
+        settings: {
+          hero_eyebrow: "National Youth Leadership NGO · 45+ Campuses",
+          notice_banner: "Live now: Mon & Wed Fluency Chapters + InteractUp Nexus 2026 initiatives are open.",
+          whatsapp_url: "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0"
+        },
+        announcements: [
+          { tag: "Fluency", title: "Mon & Wed Live Fluency Batches Open", body: "Join Mrs. Shweta Shukla’s certified speaking circles—100% free for students and professionals.", link: "#tools" },
+          { tag: "Meetup", title: "Bengaluru & Delhi NCR Chapter Mixers", body: "Offline Connect Circle & Startup Lab roundtables are open for RSVPs in the Event Hub.", link: "#for-you" },
+          { tag: "Milestone", title: "6,000+ Builders Across 45+ Campuses", body: "Apply for the 2026–27 National Core Committee or join a Live Audit squad.", link: "#leadership" }
+        ],
+        gallery: [
+          { category: "Leader Talks", title: "InspireTalk: Scaling Product & Career Leverage", speaker: "VP Bain & Company · VP Paytm · HR Lead Volvo India", summary: "Candid operator breakdowns on executive communication, hiring signals and real execution.", url: "https://www.linkedin.com/company/interactup/" },
+          { category: "Debates & Battles", title: "Mock Press & Turncoat Championship", speaker: "SIGNAL National Speaking Circuit", summary: "Fast-switch arguments and press-room grilling where members flip stances under 30s pressure.", url: "#tools" },
+          { category: "Reels & Clips", title: "JAM 2.0: 60-Second Stage Presence Highlights", speaker: "Mrs. Shweta Shukla & Campus Champions", summary: "Before-and-after stage confidence breakthroughs from our weekend speaking cohorts.", url: "https://www.instagram.com/interactup/" },
+          { category: "Workshops & Meetups", title: "Bengaluru Connect Circle & Startup Lab Mixer", speaker: "Agam Agarwal · Rajeev Tiwari · Darpan Vashishtha", summary: "Peer mentoring, founder problem stress-testing and cross-campus networking.", url: "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" }
+        ],
+        committee: [
+          { tenure: "2026–27", name: "Megha", role: "National President", bio: "Leads national chapter governance, institutional MoUs and flagship leadership conclaves." },
+          { tenure: "2026–27", name: "Nayna", role: "General Secretary", bio: "Steers cross-city operations, Core Committee sprints and pan-India member onboarding." },
+          { tenure: "2026–27", name: "Skill Development Lead", role: "National Core Committee", bio: "Runs weekly Fluency Chapters, SIGNAL battles, JAM 2.0 & Weirdo Theatre Collective." },
+          { tenure: "2026–27", name: "Corporate & Startup Leads", role: "National Core Committee", bio: "Coordinates 6 Live Audit tracks, 50k Sprint challenges and brand collaborations." }
+        ],
+        appreciations: [
+          { member_name: "Aarav Sharma", badge: "Gold 1 · SIGNAL", citation: "Led 4 consecutive Turncoat wins & mentored 18 freshmen in Fluency Batch.", points: 340 },
+          { member_name: "Ananya Verma", badge: "Audit Lead · Mumbai", citation: "Completed 28 retail mystery audits with 100% synthesis accuracy.", points: 295 },
+          { member_name: "Rohan Kulkarni", badge: "Founder · Startup Lab", citation: "Shipped Blueprint Syndicate MVP & pitched at 50k Sprint Arena.", points: 260 },
+          { member_name: "Ishita Sen", badge: "Chapter Convener · Kolkata", citation: "Onboarded 140 new campus members & hosted inter-college Civic Forum.", points: 240 }
+        ]
+      };
+
+      const renderCMS = data => {
+        const s = data.settings || {};
+        if (s.hero_eyebrow) $("#hero-eyebrow").textContent = s.hero_eyebrow;
+        const nb = $("#notice");
+        if (s.notice_banner) { nb.textContent = s.notice_banner; nb.hidden = false } else nb.hidden = true;
+        if (s.whatsapp_url) $$("[data-wa]").forEach(a => a.href = s.whatsapp_url);
+
+        $("#ann-list").innerHTML = (data.announcements || []).map(a => `
+          <article class="panel ann-card">
+            <div><span class="ann-tag">${esc(a.tag)}</span><h3 style="margin-top:.6rem">${esc(a.title)}</h3><p style="margin-top:.35rem">${esc(a.body)}</p></div>
+            ${a.link ? `<a class="mini-link" href="${esc(a.link)}" ${a.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>Explore ↗</a>` : ""}
+          </article>`).join("") || '<p class="note">No active announcements.</p>';
+
+        const gal = data.gallery || [], gl = $("#gal-l");
+        const cats = ["All", "Leader Talks", "Debates & Battles", "Reels & Clips", "Workshops & Meetups"];
+        const drawGal = cat => {
+          const items = gal.filter(g => cat === "All" || g.category === cat);
+          gl.innerHTML = items.length ? items.map(g => `
+            <article class="panel gal-card">
+              <div><small>${esc(g.category)}</small><h3>${esc(g.title)}</h3><p style="color:var(--ink);font-weight:500;font-size:.86rem;margin-bottom:.35rem">${esc(g.speaker)}</p><p>${esc(g.summary)}</p></div>
+              ${g.url ? `<a class="mini-link" href="${esc(g.url)}" ${g.url.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>Watch / Open ↗</a>` : ""}
+            </article>`).join("") : '<p class="note">No showcases in this category yet.</p>';
+        };
+        chipGroup($("#gal-f"), cats, i => drawGal(cats[i]));
+
+        const ldb = $("#ld-body");
+        const views = [
+          () => `<div class="ld-grid">${(data.committee || []).map(c => `<article class="panel ld-card"><small>${esc(c.tenure)} · ${esc(c.role)}</small><h3>${esc(c.name)}</h3><p>${esc(c.bio)}</p></article>`).join("")}</div>`,
+          () => `<div class="panel" style="margin-top:1.4rem"><p class="k">Executive &amp; Volunteer Privilege Charter</p><h3 style="margin:.4rem 0 .8rem;font-size:1.5rem">Built for contributors who deliver</h3><ul class="ben"><li>Official Appointment / Offer Letter</li><li>Certificate of Tenure Completion</li><li>Founder’s Letter of Recommendation</li><li>Executive Alum Guild</li><li>20-Year Sovereign Board Fund</li><li>Community Impact Fund</li></ul><p style="color:var(--mut);margin-bottom:1rem">Volunteer across Fluency Chapters, Campus Drives, Corporate Audits or Social Impact initiatives and earn verified credentials.</p><button class="btn" data-enq="volunteer" type="button">Volunteer for InteractUp NGO</button></div>`,
+          () => `<div class="panel" style="margin-top:1.4rem;padding:.5rem 1.2rem">${(data.appreciations || []).map(p => `<div class="lb-row"><div><strong>${esc(p.member_name)}</strong> <span class="ann-tag" style="margin-left:.4rem">${esc(p.badge)}</span><p style="color:var(--mut);font-size:.88rem;margin-top:.2rem">${esc(p.citation)}</p></div><div class="lb-pts">${p.points} pts</div></div>`).join("") || '<p class="note">No citations yet.</p>'}</div>`
+        ];
+        chipGroup($("#ld-tabs"), ["Core Committee (2026–27)", "Volunteer Charter & Privileges", "Appreciation Leaderboard"], i => { ldb.innerHTML = views[i]() });
+      };
+
+      renderCMS(DEFAULT_CMS);
+      fetch("/api/site-data").then(r => r.ok ? r.json() : Promise.reject()).then(renderCMS).catch(() => { });
+
+      /* Streak Ladder & National Core Committees */
+      (() => {
+        const TIERS = ["Bronze 2", "Bronze 1", "Silver 2", "Silver 1", "Gold 2", "Gold 1"];
+        const ladder = $("#ladder"), log = $("#st-log");
+        let wins = 0, paused = false;
+        const draw = () => {
+          const idx = Math.min(TIERS.length - 1, Math.floor(wins / 2));
+          ladder.innerHTML = TIERS.map((t, i) => `<div class="rung${wins === 0 ? "" : i < idx ? " done" : i === idx ? " on" : ""}"><b>${t}</b><span>${(i + 1) * 2} wins</span></div>`).join("");
+          log.textContent = `Rank: ${wins === 0 ? "Newcomer" : TIERS[idx]} · Streak: ${wins} wins${paused ? " (Paused on loss — rank preserved!)" : ""}`;
+        };
+        $("#st-win").onclick = () => { wins = Math.min(12, wins + 1); paused = false; draw() };
+        $("#st-loss").onclick = () => { paused = true; draw(); toast("Streak paused—your rank never resets.") };
+        $("#st-rst").onclick = () => { wins = 0; paused = false; draw() };
+        draw();
+
+        const COMS = [
+          ["Skill Development Committee", "Runs SIGNAL National Speaking Battles, JAM 2.0, Mock Press, Turncoat Debates & Fluency Chapters guided by Mrs. Shweta Shukla.", ["SIGNAL Battle", "JAM 2.0", "Mock Press", "Turncoat", "Theatre"]],
+          ["Corporate Committee", "Delivers pan-India Mystery Audits, Fixed Asset Audits, Stock Audits, Market Research & Brand Campus Activations.", ["Mystery Audits", "Asset & Stock", "Market Research", "Brand Activations"]],
+          ["Startup Committee", "Powers Blueprint Syndicate, the 50k Sprint Pitch Arena, unit-economics clinics & early-stage founder circles.", ["Blueprint Syndicate", "50k Sprint", "Founder Match", "Demo Nights"]]
+        ];
+        chipGroup($("#com-chips"), COMS.map(c => c[0].replace(" Committee", "")), i => {
+          const c = COMS[i];
+          $("#com-box").innerHTML = `<h3>${c[0]}</h3><p style="color:var(--mut)">${c[1]}</p><div class="com-tags">${c[2].map(t => `<span>${t}</span>`).join("")}</div>`;
+        });
+      })();
+
+      /* 13 Ecosystems + Centralized Quick-Apply */
+      (() => {
+        const CATS = ["Soft skills & stage", "Hard skills & careers", "Execution & startups", "Wellness & global"];
+        const INI = [
+          ["Core Student Community", 0, "Mock interviews, national speaking competitions and peer learning across every academic stream."],
+          ["Fluency & Weekend Sessions", 0, "Weekly certified fluency batches, impromptu debates and interpersonal skill circles, free for everyone."],
+          ["InspireTalk", 0, "Speaker sessions where leaders, VPs and founders share candid execution playbooks and career lessons."],
+          ["Weirdo Theatre Collective", 0, "Stage acting, storytelling and scriptwriting collectives that build projection and presence."],
+          ["InteractUp Professionals", 1, "Cross-industry meetups for jobs, referrals, transitions and insights, online and offline."],
+          ["Mind Nutrients", 1, "Invite-only peer sessions on valuation, AI tools and strategy, taught by members in ten-minute talks."],
+          ["LinkedIn Personal Branding", 1, "Profile optimisation, CV reviews and organic reach growth for professional visibility."],
+          ["Live Projects", 2, "Multi-city assignments: stock, mystery and fixed asset audits, market research and corporate collaborations."],
+          ["Blueprint Syndicate", 2, "Builders design business models, prototype concepts and test new ideas live."],
+          ["Start-Up Group", 2, "A founder network linking early-stage startups with funding expos, pitch arenas and business exposure."],
+          ["Connect Circle", 3, "Warm peer circles where strangers become friends and beat stress and isolation."],
+          ["InteractUp Social", 3, "Grassroots drives in schools and communities delivering education support and civic impact."],
+          ["InteractUp International", 3, "Monthly international youth conferences uniting delegates across countries."]
+        ];
+        const list = $("#in-l");
+        const draw = c => {
+          list.replaceChildren();
+          INI.filter(x => c < 0 || x[1] === c).forEach(x => {
+            const a = document.createElement("article"); a.className = "panel";
+            a.innerHTML = `<div><small>${CATS[x[1]]}</small><h3>${x[0]}</h3><p>${x[2]}</p></div><button class="mini-link" type="button" style="background:none;border:0;padding:0;text-align:left">Apply / Join ${x[0]} →</button>`;
+            a.querySelector("button").onclick = () => window.IUOpen?.("student", null, `Interested in ${x[0]}`);
+            list.append(a);
+          });
+        };
+        chipGroup($("#in-f"), ["All", ...CATS], i => draw(i - 1));
+      })();
+
+      /* City Network */
+      (() => {
+        const lines = $("#mc"), nodes = $("#mn"), chips = $("#chips"), dossier = $("#dos"), halo = $("#halo");
+        const hq = HUBS[0], gs = [], cs = [];
+        HUBS.slice(1).forEach(h => lines.append(svg("line", { x1: hq[2], y1: hq[3], x2: h[2], y2: h[3], "stroke-dasharray": "3 6", class: "flow" })));
+        const select = i => {
+          const h = HUBS[i]; dossier.innerHTML = `<small>${h[1]}</small><h3>${h[0]}</h3><dl><dt>What runs here</dt><dd>${h[4]}</dd><dt>Format</dt><dd>${h[5]}</dd></dl>`;
+          if (halo) { halo.setAttribute("cx", h[2]); halo.setAttribute("cy", h[3]) }
+          gs.forEach((g, j) => { const on = j === i; g.classList.toggle("on", on); const c = g.firstChild; c.setAttribute("r", on ? 8 : j ? 4.5 : 6.5); c.setAttribute("fill", on || !j ? "var(--acc)" : "var(--ink)") });
+          cs.forEach((c, j) => c.setAttribute("aria-pressed", j === i));
+        };
+        HUBS.forEach((h, i) => {
+          const g = svg("g", { class: "nd" }); g.append(svg("circle", { cx: h[2], cy: h[3], r: i ? 4.5 : 6.5 }));
+          const t = svg("text", { x: h[2] + 11, y: h[3] + 3.5 }); t.textContent = h[0]; g.append(t);
+          g.addEventListener("click", () => select(i)); g.addEventListener("mouseenter", () => select(i)); nodes.append(g); gs.push(g);
+          const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = h[0];
+          b.addEventListener("click", () => select(i)); li.append(b); chips.append(li); cs.push(b);
+        });
+        select(0); addEventListener("iu:city", e => select(e.detail));
+      })();
+
+      /* Delhi Immersion Estimator */
+      (() => {
+        const co = $("#co"), dy = $("#dy"), cp = $("#cp"); let st = {};
+        const render = () => {
+          const c = +co.value, d = +dy.value, base = d * CFG.rate, per = c >= CFG.discountFrom ? Math.round(base * (1 - CFG.discount)) : base;
+          st = { c, d, per: inr(per), total: "₹" + (per * c / 1e5).toFixed(2) + "L" };
+          $("#coO").value = c; $("#dyO").value = d; $("#ps").value = st.per; $("#tt").value = st.total;
+          $("#it").replaceChildren(...DAYS.slice(0, d).map((x, i) => { const li = document.createElement("li"); li.textContent = `Day ${i + 1} — ${x}`; return li }));
+        };
+        co.addEventListener("input", render); dy.addEventListener("input", render); render();
+        cp.addEventListener("click", async () => { await copy(`InteractUp Delhi immersion brief\nCohort: ${st.c} students\nDuration: ${st.d} days\nPer student: ${st.per}\nTotal: ${st.total}`); cp.textContent = "Copied"; setTimeout(() => { cp.textContent = "Copy brief" }, CFG.toastMs) });
+      })();
+
+      /* 30-Second Speak Booth */
+      (() => {
+        const box = $("#booth"), tc = $("#tc"), tx = $("#tx"), go = $("#go"), rs = $("#rs"), np = $("#np"), rb = $$(".rb");
+        const cue = $("#mode-cue"), on = $("#mic-on"), liBox = $("#li-box"), liText = $("#li-text");
+        const MODES = Object.keys(MODE_PROMPTS); let mode = MODES[0], i = 0, left = CFG.timer, id = null;
+        const prompt = () => { const list = MODE_PROMPTS[mode]; $("#pr").textContent = "“" + list[i % list.length] + "”" };
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR || !navigator.mediaDevices) { on.disabled = true; $("#mic-note").textContent = "Live speech analysis needs Chrome or Edge with a microphone. The timer still works." }
+        let rec, stream, ac, raf, finalTxt = "", interimTxt = "", t0 = 0, live = false;
+        const FILL = /\b(um+|uh+|erm|like|basically|actually|you know|i mean|sort of|kind of)\b/gi;
+
+        const wave = an => {
+          const cv = $("#mic-wave"), c = cv.getContext("2d"), d = new Uint8Array(an.fftSize), H = 48;
+          const f = () => { an.getByteTimeDomainData(d); cv.width = cv.clientWidth; cv.height = H; c.strokeStyle = getComputedStyle(root).getPropertyValue("--acc"); c.lineWidth = 2; c.beginPath(); d.forEach((v, idx) => { const x = idx / d.length * cv.width, y = v / 255 * H; idx ? c.lineTo(x, y) : c.moveTo(x, y) }); c.stroke(); raf = requestAnimationFrame(f) }; f();
+        };
+        async function startMic() {
+          if (!on.checked || live || !SR) return;
+          try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }) } catch { toast("Microphone blocked—timer still runs."); return }
+          live = true; finalTxt = ""; interimTxt = ""; t0 = performance.now(); $("#mic-res").hidden = true; liBox.hidden = true; $("#mic-tx").textContent = "Listening live…";
+          ac = new AudioContext(); const an = ac.createAnalyser(); ac.createMediaStreamSource(stream).connect(an); wave(an);
+          rec = new SR(); rec.continuous = true; rec.interimResults = true; rec.lang = "en-IN";
+          rec.onresult = e => { interimTxt = ""; for (let k = e.resultIndex; k < e.results.length; k++) { if (e.results[k].isFinal) finalTxt += e.results[k][0].transcript + " "; else interimTxt += e.results[k][0].transcript } $("#mic-tx").textContent = "“" + (finalTxt + interimTxt).trim().slice(-240) + "”" };
+          rec.onend = () => { if (live) try { rec.start() } catch { } }; rec.start();
+        }
+        function stopMic(show) {
+          if (!live) return; live = false; try { rec.stop() } catch { } cancelAnimationFrame(raf); stream?.getTracks().forEach(t => t.stop()); ac?.close();
+          if (show) setTimeout(analyse, 450); else $("#mic-tx").textContent = "";
+        }
+        function analyse() {
+          const all = (finalTxt + " " + interimTxt).trim(), secs = Math.max((performance.now() - t0) / 1e3, 1);
+          const w = all.match(/\S+/g) || [], wpm = Math.round(w.length / secs * 60), fill = (all.match(FILL) || []).length;
+          const key = ($("#pr").textContent.toLowerCase().match(/[a-z]{5,}/g) || []), said = new Set(all.toLowerCase().match(/[a-z]{4,}/g) || []);
+          const rel = Math.min(100, Math.round(key.filter(x => said.has(x)).length / Math.max(1, Math.min(key.length, 4)) * 100));
+          const ok = w.length >= 6, score = ok ? Math.max(0, Math.min(100, Math.round((100 - Math.abs(wpm - 140) * .6) * .6 + 40 - fill * 7))) : null;
+          $("#m-f").textContent = ok ? score : "--"; $("#m-r").textContent = ok ? rel + "%" : "--"; $("#m-p").textContent = ok ? wpm : "--"; $("#m-w").textContent = ok ? fill : "--";
+          $("#mic-res").hidden = false; $("#mic-tx").textContent = ok ? "“" + all.slice(0, 260) + "”" : "Not enough speech detected—try closer to the mic.";
+          showLinkedIn(ok ? `Fluency Score: ${score}/100 · Pace: ${wpm} WPM · Fillers: ${fill}` : null);
+        }
+        function showLinkedIn(statsLine) {
+          liText.textContent = `Just completed a 30-second ${mode} round in the InteractUp® Speak Booth! 🎙️\nPrompt: ${$("#pr").textContent}\n${statsLine ? statsLine + "\n" : ""}Building calm, structured delivery one day at a time.\n#PublicSpeaking #InteractUp #Leadership`;
+          liBox.hidden = false;
+        }
+        $("#li-copy").onclick = () => copy(liText.textContent);
+        const draw = () => {
+          tx.textContent = left; tc.style.strokeDashoffset = CFG.ringLen * (1 - left / CFG.timer);
+          go.disabled = !!id; go.textContent = left === 0 ? "Go again" : "Start"; rs.disabled = !id && left === CFG.timer;
+          box.classList.toggle("done", left === 0); cue.hidden = !(mode.includes("Turncoat") && left <= 15 && left > 0);
+        };
+        const stop = () => { clearInterval(id); id = null }, reset = () => { stop(); left = CFG.timer; liBox.hidden = true; stopMic(false); draw() };
+        tc.style.strokeDasharray = CFG.ringLen;
+        chipGroup($("#sb-modes"), MODES, idx => { mode = MODES[idx]; i = 0; prompt(); reset() });
+        go.addEventListener("click", () => {
+          if (id) return; if (!left) left = CFG.timer; liBox.hidden = true; startMic();
+          id = setInterval(() => { left--; if (mode.includes("Turncoat") && left === 15) toast("15s — Flip your stance now!"); if (left <= 0) { stop(); left = 0; stopMic(true); if (!on.checked) showLinkedIn(null); toast("Time’s up!") } draw() }, 1000); draw();
+        });
+        rs.addEventListener("click", reset); np.addEventListener("click", () => { i++; prompt(); reset() });
+        on.addEventListener("change", () => { if (!on.checked) stopMic(false) });
+        rb.forEach(c => c.addEventListener("change", () => { $("#sc").textContent = `${rb.filter(x => x.checked).length} of 3` }));
+        prompt(); draw();
+      })();
+
+      /* Live Project Tracks */
+      (() => {
+        const TRACKS = [
+          ["Mystery audits", "Evaluate store staff readiness, compliance & CX across retail outlets with scored reports."],
+          ["Fixed asset audits", "Physical verification, barcode tagging & asset register reconciliation across campuses/offices."],
+          ["Stock audits", "Scheduled outlet inventory counts and shrinkage reconciliation via trained commerce cohorts."],
+          ["Market research", "On-ground consumer interviews, mystery surveys & structured synthesis for brand launches."],
+          ["Campus activation", "High-energy launches, sampling & brand hackathons across 45+ Indian campuses."],
+          ["Corporate collaboration", "Custom case leagues, talent pipelines & managed national competitions."]
+        ];
+        const prev = $("#tr-prev");
+        chipGroup($("#tr-chips"), TRACKS.map(t => t[0]), i => {
+          const [name, desc] = TRACKS[i];
+          prev.innerHTML = `<div><strong style="font-size:1.05rem">${name}</strong><p style="color:var(--mut);font-size:.92rem;margin-top:.2rem">${desc}</p></div><button class="btn ghost" type="button" id="tr-go">Scope ${name} ↗</button>`;
+          $("#tr-go").onclick = () => { $$(".sv").forEach(cb => { cb.checked = cb.value.toLowerCase().includes(name.split(" ")[0].toLowerCase()) }); pickFy(2); jump("#for-you", true) };
+        });
+      })();
+
+      /* 3-Step Circle Matcher Quiz + College & Brand Tools */
+      (() => {
+        const STEPS = [
+          ["Step 1 of 3 — What describes you best?", ["Undergraduate Student", "Working Professional", "Aspiring Founder"]],
+          ["Step 2 of 3 — Primary goal right now?", ["Public Speaking & Stage Confidence", "Ventures, Startups & Live Audits", "Career Networking & Wellbeing", "Global Summits & Policy"]],
+          ["Step 3 of 3 — Weekly time you can invest?", ["1–2 hours / week", "3–5 hours / week", "Weekend Flagship Sprints"]]
+        ];
+        const MATCHES = {
+          "Public Speaking & Stage Confidence": ["Fluency Chapters & Weirdo Theatre", "#fluency", "Join Mrs. Shweta Shukla’s certified Mon/Wed Fluency batches and weekly JAM 2.0 / Turncoat battles."],
+          "Ventures, Startups & Live Audits": ["Startup Lab & Blueprint Syndicate", "#startup", "Pitch in the 50k Sprint, join Blueprint Syndicate or execute pan-India Live Corporate Audits."],
+          "Career Networking & Wellbeing": ["Connect Circle & Mind Nutrients", "#connect", "Join peer wellness mixers, 10-minute Mind Nutrients peer talks and LinkedIn Personal Branding clinics."],
+          "Global Summits & Policy": ["Global Delegates & InteractUp International", "#delegates", "Represent Indian youth at monthly cross-border conferences and civic leadership delegations."]
+        };
+        let step = 0, answers = [];
+        const title = $("#qz-title"), bar = $("#qz-bar"), opts = $("#qz-opts"), res = $("#qz-res"), rst = $("#qz-rst");
+        const drawQ = () => {
+          bar.style.width = ((step + 1) / 3 * 100) + "%";
+          if (step < 3) {
+            title.textContent = STEPS[step][0]; res.hidden = true; rst.hidden = step === 0;
+            opts.replaceChildren(...STEPS[step][1].map(opt => {
+              const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = opt;
+              b.onclick = () => { answers[step] = opt; step++; drawQ() };
+              return b;
+            }));
+          } else {
+            title.textContent = "Your personalised InteractUp® match";
+            opts.replaceChildren(); rst.hidden = false;
+            const m = MATCHES[answers[1]] || MATCHES["Public Speaking & Stage Confidence"];
+            res.innerHTML = `<h4>${m[0]}</h4><p>${m[2]}</p><p class="note" style="color:var(--ink)"><strong>Profile:</strong> ${esc(answers.join(" · "))}</p><button class="btn" type="button" id="qz-jump" style="margin-top:.9rem">Explore ${m[0].split(" ")[0]} ↗</button>`;
+            res.hidden = false;
+            $("#qz-jump").onclick = () => jump(m[1], true);
+          }
+        };
+        rst.onclick = () => { step = 0; answers = []; drawQ() };
+        drawQ();
+        window.IUQuizSummary = () => answers.length ? answers.join(" / ") : "General";
+
+        const cn = $("#cl-n");
+        const clCalc = () => { const n = +cn.value, t = Math.max(1, Math.round(n / CFG.teamPer)); $("#cl-nO").value = n.toLocaleString("en-IN") + " students"; $("#cl-t").value = t; $("#cl-m").value = t * CFG.teamSize; return { n, t } };
+        cn.oninput = clCalc; clCalc();
+        $("#cl-cp").onclick = () => { const { n, t } = clCalc(); copy(`InteractUp partnership brief\nCampus size: ${n} students\nSuggested chapter teams: ${t} (~${t * CFG.teamSize} founding members)`) };
+
+        const bc = $("#br-c"), bo = $("#br-o"), sv = $$(".sv");
+        const brCalc = () => { const c = +bc.value, o = +bo.value, a = c * Math.max(2, Math.ceil(o / CFG.perAuditor)); $("#br-cO").value = c; $("#br-oO").value = o; $("#br-a").value = a + " auditors"; $("#br-v").value = c * o + " outlets"; return { c, o, a, s: sv.filter(x => x.checked).map(x => x.value) } };
+        [bc, bo, ...sv].forEach(e => e.addEventListener("input", brCalc)); brCalc();
+        $("#br-cp").onclick = () => { const { c, o, a, s } = brCalc(); if (!s.length) return toast("Pick at least one service first"); copy(`InteractUp project brief\nServices: ${s.join(", ")}\nCities: ${c}\nOutlets/city: ${o} (${c * o} total)\nSuggested field team: ${a}`) };
+      })();
+
+      /* Enquiry & RSVP Modal + Event Hub */
+      (() => {
+        const d = $("#enq"), f = d.querySelector("form"), st = d.querySelector("[data-st]");
+        const T = {
+          student: ["Get matched to a chapter", "College or workplace"],
+          college: ["Request a partnership", "Institution name"],
+          brand: ["Request a proposal", "Company or brand"],
+          community: ["Host or partner on an event", "Community or venture"],
+          volunteer: ["Volunteer for InteractUp NGO", "College / City / Preferred Committee"],
+          general: ["Contact the team", "Organisation (optional)"],
+          rsvp: ["Reserve your seat", "College or organisation (optional)"]
+        };
+        let mode = "general", evt = null, onRsvpCb = () => { };
+        const ctx = t => {
+          try {
+            if (t === "college") return { students: +$("#cl-n").value };
+            if (t === "brand") return { services: $$(".sv:checked").map(x => x.value), cities: +$("#br-c").value, outletsPerCity: +$("#br-o").value };
+            if (t === "student") return { quizMatch: window.IUQuizSummary?.() };
+          } catch { }
+          return {};
+        };
+        window.IUOpen = (t, e, prefillMsg) => {
+          mode = t; evt = e || null; f.reset(); st.textContent = "";
+          $("#enq-h").textContent = T[t]?.[0] || T.general[0]; $("#enq-org").textContent = T[t]?.[1] || T.general[1];
+          if (prefillMsg && f.message) f.message.value = prefillMsg;
+          const mu = window.IUMember?.user; if (mu) { f.elements.name.value = mu.name; f.elements.email.value = mu.email }
+          f.querySelectorAll("[data-lead]").forEach(x => x.hidden = t === "rsvp");
+          f.consent.required = t !== "rsvp"; f.querySelector("[type=submit]").disabled = false;
+          d.showModal();
+        };
+        f.onsubmit = async ev => {
+          ev.preventDefault(); const b = f.querySelector("[type=submit]"), v = Object.fromEntries(new FormData(f));
+          b.disabled = true; st.textContent = "Sending…";
+          try {
+            const rsvp = mode === "rsvp";
+            const r = await fetch(rsvp ? "/api/rsvp" : "/api/leads", {
+              method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(rsvp ? { event_id: evt.eid, name: v.name, email: v.email } : { type: mode, name: v.name, email: v.email, phone: v.phone, org: v.org, message: v.message, consent: !!v.consent, website: v.website, data: ctx(mode) })
+            });
+            const j = await r.json().catch(() => ({}));
+            if (r.status === 404 || r.status === 405) {
+              open("https://wa.me/918383848516?text=" + encodeURIComponent(`Hi InteractUp, I am ${v.name} (${v.email}). ${T[mode][0]}. ${v.message || ""}`), "_blank", "noopener");
+              st.textContent = "Opening WhatsApp so you can send this to the team."; b.disabled = false; return;
+            }
+            if (!r.ok) throw new Error(j.error || "Something went wrong.");
+            st.textContent = rsvp ? "You’re in. See you there!" : "Thanks! We’ll get back to you soon.";
+            if (rsvp) onRsvpCb(evt); setTimeout(() => d.close(), 1400);
+          } catch (err) { st.textContent = err.message; b.disabled = false }
+        };
+        document.addEventListener("click", e => { const b = e.target.closest("[data-enq]"); if (b) window.IUOpen(b.dataset.enq) });
+        d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close() });
+
+        const base = new Date(); base.setDate(base.getDate() + ((6 - base.getDay() + 7) % 7 || 7));
+        let EV = [
+          ["jam-clash", "JAM 2.0 & Turncoat Speaking Clash", "Delhi NCR", "Debate", 4, 34],
+          ["connect-mixer", "Connect Circle Wellness & Networking Mixer", "Bengaluru", "Meetup", 9, 28],
+          ["sprint-pitch", "Startup Lab: 50k Sprint Pitch Arena", "Hyderabad", "Pitch", 15, 49],
+          ["youth-summit", "National Youth Leadership Conclave", "Mumbai", "Summit", 22, 92]
+        ].map(e => ({ id: e[0], t: e[1], c: e[2], k: e[3], d: new Date(base.getTime() + e[4] * 864e5), n: e[5] }));
+
+        const going = new Set(); let filt = "All";
+        const ics = e => { const fmt = d => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z", s = new Date(e.d); s.setHours(17, 0, 0, 0); return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//InteractUp//EN", "BEGIN:VEVENT", "UID:" + e.id + "@interactup.in", "DTSTAMP:" + fmt(new Date()), "DTSTART:" + fmt(s), "DTEND:" + fmt(new Date(s.getTime() + 72e5)), "SUMMARY:" + e.t, "LOCATION:" + e.c, "END:VEVENT", "END:VCALENDAR"].join("\r\n") };
+        const fmt = d => d.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+        const det = e => {
+          const x = e.x; if (!x) return "";
+          const rows = [["When", fmt(e.d)], ["Mode", x.mode], ["Venue", x.venue], ["Who can join", x.eligibility], ["Prizes and rewards", x.prize], ["Fee", x.fee], ["Register by", x.deadline && fmt(new Date(x.deadline))], ["Contact", x.contact]].filter(r => r[1]);
+          return `<details class="evd"><summary>Details and eligibility</summary>${x.description ? `<p>${esc(x.description)}</p>` : ""}<dl>${rows.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl></details>`;
+        };
+        const renderNext = () => {
+          const box = $("#nextup"), l = $("#nx-l"); if (!box || !EV.length || !EV[0].eid) return;
+          l.replaceChildren(...EV.slice(0, 3).map(e => { const b = document.createElement("button"); b.type = "button"; b.className = "nx-card"; b.innerHTML = `<small>${esc(e.k)} · ${esc(e.c)}</small><b>${esc(e.t)}</b><span>${fmt(e.d)}</span>`; b.onclick = () => { $("#fy-t3").click(); $("#for-you").scrollIntoView({ behavior: "smooth" }) }; return b }));
+          box.hidden = false; $("#nx-all").onclick = () => { $("#fy-t3").click(); $("#for-you").scrollIntoView({ behavior: "smooth" }) };
+        };
+        const evRender = () => {
+          const l = $("#ev-l"); l.replaceChildren();
+          const list = EV.filter(e => filt === "All" || e.k === filt);
+          if (!list.length) { l.innerHTML = '<p class="note">No events of this type yet.</p>'; return }
+          list.forEach(e => {
+            const r = document.createElement("div"); r.className = "ev";
+            const mo = e.d.toLocaleString("en-IN", { month: "short" }), n = e.n + (going.has(e.id) ? 1 : 0);
+            r.innerHTML = `<time datetime="${e.d.toISOString().slice(0, 10)}">${e.d.getDate()}<small>${mo}</small></time><div><h4>${e.k === "Competition" ? '<span class="evtag">Competition</span> ' : ""}${esc(e.t)}</h4><p>${esc(e.c)}${e.x && e.x.venue ? " · " + esc(e.x.venue) : ""} · ${esc(e.k)} · ${n} going</p>${det(e)}</div><div class="row"></div>`;
+            const rs = document.createElement("button"); rs.type = "button"; rs.className = "btn";
+            rs.setAttribute("aria-pressed", going.has(e.id)); rs.textContent = going.has(e.id) ? "You’re going" : "RSVP";
+            rs.onclick = () => {
+              if (e.eid) { going.has(e.id) ? toast("Already registered") : (window.IUMember?.user ? window.IUMember.rsvp(e) : window.IUOpen("rsvp", e)); return }
+              going.has(e.id) ? going.delete(e.id) : going.add(e.id); evRender(); toast(going.has(e.id) ? "RSVP saved for this session" : "RSVP removed");
+            };
+            const x = e.x || {}, closed = x.deadline && new Date(x.deadline) < new Date(), full = e.cap && n >= e.cap;
+            if (closed || full) { rs.disabled = true; rs.textContent = closed ? "Registration closed" : "Event full" }
+            const ad = document.createElement("button"); ad.type = "button"; ad.className = "btn ghost"; ad.textContent = "Add to calendar";
+            ad.onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics(e)], { type: "text/calendar" })); a.download = e.id + ".ics"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 500) };
+            $(".row", r).append(rs, ad);
+            if (x.reg_link) { const rg = document.createElement("a"); rg.className = "btn"; rg.href = x.reg_link; rg.target = "_blank"; rg.rel = "noopener noreferrer"; rg.textContent = "Official registration ↗"; $(".row", r).append(rg) }
+            l.append(r);
+          });
+        };
+        chipGroup($("#ev-f"), ["All", "Competition", "Debate", "Pitch", "Summit", "Meetup", "Workshop"], i => { filt = ["All", "Competition", "Debate", "Pitch", "Summit", "Meetup", "Workshop"][i]; evRender() });
+        onRsvpCb = e => { going.add(e.id); evRender() };
+        window.IUEvents = { mark: ids => { ids.forEach(i => going.add("e" + i)); evRender() }, add: id => { going.add(id); evRender() } };
+        fetch("/api/events").then(r => r.ok ? r.json() : Promise.reject()).then(rows => {
+          EV = rows.map(r => ({ id: "e" + r.id, eid: r.id, t: r.title, c: r.city, k: r.kind, d: new Date(r.starts_at), n: r.going, cap: r.capacity, x: r }));
+          renderNext(); if (window.IUMember) IUEvents.mark(IUMember.rsvpIds || []);
+          $("#ev-note").textContent = EV.length ? "Live schedule from InteractUp CMS. RSVP to reserve your seat." : "No upcoming events published yet.";
+          evRender();
+        }).catch(() => { $("#ev-note").textContent = "Sample schedule preview. Run the Node server for live SQLite RSVPs." });
+      })();
+
+      /* WebGL Atmosphere */
+      (() => {
+        const canvas = $("#gl"), gl = canvas.getContext("webgl", { antialias: false, powerPreference: "high-performance" });
+        if (!gl) { canvas.remove(); return }
+        const VS = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+        const FS = `precision highp float;
+uniform vec2 R,M,C;uniform float T,S,D,CT;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return s;}
+void main(){
+  vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;float asp=R.x/R.y;float dm=length(uv-M);float mGlow=exp(-dm*dm*4.2);
+  vec2 dirM=(uv-M)/(dm+.08);vec2 uvw=uv-dirM*.045*exp(-dm*dm*5.);float cd=length(uv-C);float ag=max(0.,T-CT);
+  float ringR=ag*1.15;float shock=exp(-abs(cd-ringR)*9.)*exp(-ag*.95)*step(.001,ag)*step(ag,4.5);
+  float sp=clamp(S*.22,0.,1.);
+  vec3 cGold=vec3(1.,.70,.12),cCoral=vec3(1.,.35,.24),cMint=vec3(.24,.86,.59),cRose=vec3(1.,.56,.69);
+  vec3 pA=mix(cGold,cMint,smoothstep(.15,.65,sp)),pB=mix(cCoral,cRose,smoothstep(.25,.85,sp)),pC=mix(cMint,cGold,smoothstep(.4,1.,sp));
+  float warp=fbm(uvw*1.6+vec2(T*.05,-S*.35));vec3 rib=vec3(0.);
+  for(int i=0;i<5;i++){
+    float fi=float(i),freq=2.1+fi*.55,spd=.26+fi*.07,phase=fi*1.25-S*(.45+fi*.12),yOff=(fi-2.)*.14;
+    float wave=sin(uvw.x*freq+T*spd+warp*2.4+phase)*(.13+.025*fi)+cos(uvw.x*(freq*.5)-T*.18+fi)*.06;
+    float d=abs(uvw.y-yOff-wave-shock*.08*sin(cd*18.));
+    vec3 rc=mix(pA,pB,.5+.5*sin(uvw.x*1.4+fi+T*.15));if(i==2||i==4)rc=mix(rc,pC,.55);
+    rib+=rc*(exp(-d*34.)*.55+exp(-d*5.2)*.16);
+  }
+  vec2 gp=uvw*7.5+vec2(0.,S*2.2),gf=abs(fract(gp-.5)-.5);
+  float grid=max(smoothstep(.035,0.,gf.x),smoothstep(.035,0.,gf.y));float node=exp(-dot(gf,gf)*90.);
+  float gridMask=.08+.55*mGlow+.85*shock;
+  vec3 darkBase=mix(vec3(.022,.027,.052),vec3(.048,.032,.068),clamp(uv.y+.6,0.,1.))+pA*.06*exp(-length(uv-vec2(.45*asp*.5,.15))*1.6);
+  vec3 darkCol=darkBase+rib*.85+mix(pA,pC,.4)*grid*gridMask*.22+pA*node*(.15+mGlow*.9+shock)+mix(pA,pB,.5)*(mGlow*.18+shock*.65);
+  vec3 lightBase=mix(vec3(.955,.938,.895),vec3(.98,.95,.90),clamp(uv.y+.5,0.,1.));
+  vec3 lightRib=mix(vec3(.90,.42,.05),vec3(.08,.55,.36),clamp(uv.x*.5+.5,0.,1.));
+  vec3 lightCol=lightBase-(1.-lightRib)*clamp(length(rib)*.26,0.,.28)+rib*.18-vec3(.28,.20,.10)*grid*gridMask*.16+vec3(.96,.58,.10)*(mGlow*.14+shock*.42);
+  vec3 col=mix(darkCol,lightCol,D);col*=1.-.24*dot(uv,uv)*(1.-D*.55);
+  gl_FragColor=vec4(clamp(col,0.,1.),1.);
+}`;
+        const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o };
+        const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { canvas.remove(); return }
+        gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        const al = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
+        const U = {};["R", "M", "C", "T", "S", "D", "CT"].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+        let W = 1, Hh = 1, mx = 0, my = 0, tx = 0, ty = 0, cx = 99, cy = 99, ct = -99, D = 0;
+        const resize = () => { const q = innerWidth < CFG.smallPx ? CFG.scaleSmall : CFG.scale; W = canvas.width = Math.round(innerWidth * q); Hh = canvas.height = Math.round(innerHeight * q); gl.viewport(0, 0, W, Hh) };
+        const world = (x, y) => [(x - innerWidth / 2) / innerHeight, (innerHeight / 2 - y) / innerHeight];
+        addEventListener("pointermove", e => { [tx, ty] = world(e.clientX, e.clientY) }, { passive: true });
+        addEventListener("pointerdown", e => { if (e.target.closest("a,button,input,label")) return;[cx, cy] = world(e.clientX, e.clientY); ct = performance.now() / 1e3 });
+        addEventListener("resize", () => { resize(); if (reduce) draw(3) });
+        const draw = t => { const s = scrollY / innerHeight, dt = root.dataset.theme === "light" ? 1 : 0; D += (dt - D) * (reduce ? 1 : .08); mx += (tx - mx) * .1; my += (ty - my) * .1; gl.uniform2f(U.R, W, Hh); gl.uniform2f(U.M, mx, my); gl.uniform2f(U.C, cx, cy); gl.uniform1f(U.T, t); gl.uniform1f(U.S, s); gl.uniform1f(U.D, D); gl.uniform1f(U.CT, ct); gl.drawArrays(gl.TRIANGLES, 0, 3) };
+        const loop = now => { if (!document.hidden) draw(now / 1e3); requestAnimationFrame(loop) };
+        resize(); if (reduce) { draw(3); addEventListener("scroll", () => draw(3), { passive: true }); addEventListener("themechange", () => draw(3)) } else requestAnimationFrame(loop);
+      })();
+
+      /* 3D India Particle Network & Orbiting Programme Constellation */
+      (() => {
+        const canvas = $("#map"), orbLayer = $("#orb-layer"), N = CFG.net, ctx = canvas.getContext("2d");
+        const ORB = [["Fluency Chapters", "#fluency", "#ff5a3c", "01 · Speaking"], ["Connect Circle", "#connect", "#ffb300", "02 · Mentorship"], ["Startup Lab", "#startup", "#3ddc97", "03 · Ventures"], ["Global Delegates", "#delegates", "#ff8fb0", "04 · Summits"], ["Live Audits", "#audits", "#b8e86b", "05 · Fieldwork"]];
+        const svgPathEl = $("#network svg path"), path = new Path2D(svgPathEl.getAttribute("d")), probe = document.createElement("canvas").getContext("2d");
+        const U = x => (x - 270) / 255, hubs = HUBS.map((h, i) => ({ i, n: h[0], u: U(h[2]), v: U(h[3]) })), hq = hubs[0];
+        const totalLen = svgPathEl.getTotalLength(), outline = [];
+        for (let l = 0; l <= totalLen; l += 12) { const pt = svgPathEl.getPointAtLength(l); outline.push([U(pt.x), U(pt.y)]) }
+        const dots = [];
+        for (let y = 20; y <= 510; y += N.step)for (let x = 70; x <= 460; x += N.step)if (probe.isPointInPath(path, x, y)) {
+          const u = U(x) + (Math.random() - .5) * .014, v = U(y) + (Math.random() - .5) * .014;
+          dots.push({ u, v, t: Math.min(Math.max((v + .9) / 1.8, 0), .999), ph: Math.random() * 6.28, r: Math.hypot(u - hq.u, v - hq.v) });
+        }
+        const hex = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)), mixc = (a, b, t) => a.map((c, i) => Math.round(c + (b[i] - c) * t));
+        const ramp = (a, m, b) => Array.from({ length: 8 }, (_, i) => { const t = i / 7, c = t < .5 ? mixc(hex(a), hex(m), t * 2) : mixc(hex(m), hex(b), (t - .5) * 2); return `rgb(${c})` });
+        const PAL = { dark: ramp("#ffb347", "#fff4dc", "#3ddc97"), light: ramp("#d97706", "#2b303a", "#0f7a3a") };
+        const arcs = hubs.slice(1).map(h => { const dist = Math.hypot(h.u - hq.u, h.v - hq.v), H = .2 + dist * .38; return { off: Math.random(), sp: .14 + Math.random() * .1, pts: Array.from({ length: 29 }, (_, k) => { const t = k / 28; return [hq.u + (h.u - hq.u) * t, hq.v + (h.v - hq.v) * t, Math.sin(Math.PI * t) * H] }) } });
+
+        let q = 1, V, dark = true, px = -999, py = -999, has = false, tx = 0, ty = 0, mx = 0, my = 0, hov = null, hoveredOrb = -1, nearOrb = false, orbitSpd = 1, hits = [], waves = [], ang = .35, lastT = 0;
+        const orbBtns = ORB.map((o, i) => {
+          const btn = document.createElement("button"); btn.type = "button"; btn.className = "orb-pill"; btn.style.setProperty("--oc", o[2]);
+          btn.innerHTML = `<span class="orb-inner"><span class="orb-dot"></span><span class="orb-txt"><span class="orb-name">${o[0]}</span><span class="orb-tag">${o[3]}</span></span><span class="orb-go" aria-hidden="true">↗</span></span>`;
+          btn.addEventListener("pointerenter", () => { hoveredOrb = i }); btn.addEventListener("pointerleave", () => { if (hoveredOrb === i) hoveredOrb = -1 });
+          btn.addEventListener("focus", () => { hoveredOrb = i }); btn.addEventListener("blur", () => { if (hoveredOrb === i) hoveredOrb = -1 });
+          btn.addEventListener("click", () => { waves.push({ u: hq.u, v: hq.v, t: performance.now() / 1e3 }); jump(o[1], true) });
+          orbLayer.append(btn); return btn;
+        });
+
+        const proj = (u, v, z) => { const x1 = u * V.cY + z * V.sY, z1 = -u * V.sY + z * V.cY, y2 = v * V.cX - z1 * V.sX, z2 = v * V.sX + z1 * V.cX, k = 3.4 / (3.4 - z2); return [V.cx + x1 * V.S * k, V.cy + y2 * V.S * k, k, z2] };
+        const rr = (x, y, w, h) => { const r = h / 2; ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath() };
+        const pill = (t, x, y, col, hot, al) => { ctx.font = "600 12px Geist,sans-serif"; const w = ctx.measureText(t).width + 18; ctx.globalAlpha = al; ctx.fillStyle = dark ? "rgba(10,12,18,.86)" : "rgba(247,244,237,.92)"; rr(x, y - 11, w, 22); ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = hot ? 2 : 1; ctx.stroke(); ctx.fillStyle = dark ? "#f6f3ec" : "#14120f"; ctx.fillText(t, x + 9, y + 4) };
+        const glow = (x, y, R, c, a) => { const g = ctx.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, 6.283); ctx.fill() };
+
+        const frame = T => {
+          const w = innerWidth, h = innerHeight, s = scrollY / h, narrow = w < 1060, live = s < N.gate;
+          if (s > 1.15 && !narrow) { orbLayer.classList.add("hidden"); ctx.setTransform(q, 0, 0, q, 0, 0); ctx.clearRect(0, 0, w, h); return }
+          const fade = Math.max(.08, 1 - s * 1.1); dark = root.dataset.theme !== "light";
+          const dt = Math.min(T - lastT, .05); lastT = T;
+          orbitSpd += ((hoveredOrb >= 0 ? 0 : nearOrb ? .2 : 1) - orbitSpd) * .16; ang += dt * N.orbit * orbitSpd;
+          ctx.setTransform(q, 0, 0, q, 0, 0); ctx.clearRect(0, 0, w, h); ctx.globalCompositeOperation = dark ? "lighter" : "source-over";
+          mx += (tx - mx) * .06; my += (ty - my) * .06; const yaw = mx * .32 + Math.sin(T * .22) * .08, tilt = .56 + my * .06;
+          const leftSafe = Math.min(Math.max(540, w * .48), 640), rightSpace = Math.max(320, w - leftSafe);
+          V = { cx: narrow ? w * .52 : leftSafe + rightSpace * .52, cy: (narrow ? h * .28 : h * .47) - s * h * .42, S: narrow ? Math.min(w * .38, h * .24) : Math.min(rightSpace * .38, h * .43), cY: Math.cos(yaw), sY: Math.sin(yaw), cX: Math.cos(tilt), sX: Math.sin(tilt) };
+          if (has && !narrow && live) { const dx = (px - V.cx) / (V.S * 1.45), dy = (py - V.cy) / (V.S * 1.2); nearOrb = dx * dx + dy * dy < 1.1 } else nearOrb = false;
+
+          ctx.globalAlpha = (dark ? .22 : .28) * fade; ctx.strokeStyle = dark ? "#ffb347" : "#9a4a00"; ctx.lineWidth = 1.2; ctx.beginPath();
+          outline.forEach((p, idx) => { const [x, y] = proj(p[0], p[1], .01); idx ? ctx.lineTo(x, y) : ctx.moveTo(x, y) }); ctx.closePath(); ctx.stroke();
+
+          waves = waves.filter(a => T - a.t < 3); const wr = ((T * N.wave) % 1.5) * 1.25, pal = PAL[dark ? "dark" : "light"], gain = dark ? 1.15 : 1.5;
+          for (const d of dots) {
+            let b = Math.exp(-((d.r - wr) ** 2) / .015) * Math.max(0, 1 - wr / 1.9);
+            for (const c of waves) b += Math.exp(-((Math.hypot(d.u - c.u, d.v - c.v) - (T - c.t) * 1.3) ** 2) / .015) * Math.max(0, 1 - (T - c.t) / 3);
+            const [x, y, k] = proj(d.u, d.v, b * .085); let near = 0; if (has) { const dx = x - px, dy = y - py, dd = dx * dx + dy * dy; if (dd < N.near2) near = 1 - dd / N.near2 }
+            const a = Math.min(1, (.42 * (.6 + .4 * Math.sin(T * 1.5 + d.ph)) * gain + b * .95 + near * .75) * fade), r = (1.15 + b * 1.9 + near * 1.65) * k * (narrow ? .85 : 1);
+            ctx.globalAlpha = a; ctx.fillStyle = pal[Math.floor(d.t * 8)]; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+          }
+
+          ctx.lineWidth = 1.1;
+          for (const a of arcs) {
+            ctx.globalAlpha = (dark ? .2 : .26) * fade; ctx.strokeStyle = dark ? "#ffe2b0" : "#14120f"; ctx.beginPath();
+            a.pts.forEach((p, i) => { const [x, y] = proj(...p); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y) }); ctx.stroke();
+            const i = Math.floor(((T * a.sp + a.off) % 1) * 28);
+            for (let j = 0; j < 7; j++) { const [x, y, k] = proj(...a.pts[Math.max(i - j, 0)]); ctx.globalAlpha = (1 - j / 7) * .95 * fade; ctx.fillStyle = dark ? "#ffb347" : "#c46a00"; ctx.beginPath(); ctx.arc(x, y, (3.2 - j * .35) * k, 0, 6.283); ctx.fill() }
+          }
+
+          hits = []; const tips = [];
+          for (const hb of hubs) {
+            const [x, y, k] = proj(hb.u, hb.v, .02), hot = hov === "h" + hb.i, R = (hb.i ? 12 : 22) * k * (hot ? 1.55 : 1);
+            ctx.globalAlpha = fade; glow(x, y, R * 2.1, dark ? "255,190,90" : "230,130,0", dark ? .9 : .65);
+            if (hot) { ctx.strokeStyle = "#ffb347"; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x, y, 12 * k, 0, 6.283); ctx.stroke() }
+            ctx.fillStyle = dark ? "#fff8ea" : "#14120f"; ctx.beginPath(); ctx.arc(x, y, (hb.i ? 3.5 : 5.4) * k, 0, 6.283); ctx.fill();
+            if (live) hits.push({ key: "h" + hb.i, hub: hb.i, x, y, r: N.hubHit });
+            if (hot) tips.push([hb.n + " — view chapter ↗", x + 14, y - 14, "#ffb347", true]);
+            else if (!hb.i) tips.push(["Delhi NCR · HQ", x + 12, y - 14, "#ffb347", false]);
+          }
+
+          if (narrow || reduce) { orbLayer.classList.add("docked"); orbLayer.classList.remove("hidden"); orbLayer.style.opacity = "" }
+          else {
+            orbLayer.classList.remove("docked"); const hide = s > .55; orbLayer.classList.toggle("hidden", hide); orbLayer.style.opacity = hide ? 0 : Math.max(0, 1 - s * 1.9);
+            const [hx, hy] = proj(hq.u, hq.v, .04);
+            ORB.forEach((o, i) => {
+              const a = ang + i * 1.2566, [rx, ry, rk, rz] = proj(Math.cos(a) * 1.1, Math.sin(a) * .86 - .04, .26 + .08 * Math.sin(T * 1.05 + i));
+              const cx = Math.max(leftSafe + 96, Math.min(w - 112, rx)), cy = Math.max(94, Math.min(h - 70, ry)), isHot = hoveredOrb === i;
+              ctx.globalAlpha = (isHot ? .68 : .18) * fade; ctx.strokeStyle = o[2]; ctx.lineWidth = isHot ? 2 : 1;
+              ctx.beginPath(); ctx.moveTo(hx, hy); ctx.quadraticCurveTo((hx + cx) * .5, Math.min(hy, cy) - 24, cx, cy); ctx.stroke();
+              ctx.globalAlpha = fade; glow(cx, cy, (isHot ? 32 : 18) * rk, hex(o[2]).join(), isHot ? .85 : .45);
+              const sc = Math.max(.88, Math.min(1.06, .92 + rz * .12)), btn = orbBtns[i];
+              btn.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0) translate(-50%,-50%) scale(${sc.toFixed(3)})`;
+              btn.style.opacity = Math.max(.76, Math.min(1, .88 + rz * .18)).toFixed(2); btn.style.zIndex = isHot ? 20 : Math.round(10 + rz * 6);
+            });
+          }
+          ctx.globalCompositeOperation = "source-over"; for (const t of tips) pill(t[0], t[1], t[2], t[3], t[4], fade); ctx.globalAlpha = 1;
+        };
+
+        const hitTest = (x, y) => { for (let i = hits.length - 1; i >= 0; i--) { const a = hits[i]; if (Math.hypot(x - a.x, y - a.y) < a.r) return a } return null };
+        const allowed = e => scrollY < innerHeight * N.gate && !e.target.closest("a,button,input,label,header,.tabs,#orb-layer");
+        addEventListener("pointermove", e => { px = e.clientX; py = e.clientY; has = true; tx = px / innerWidth * 2 - 1; ty = py / innerHeight * 2 - 1; const hit = allowed(e) ? hitTest(px, py) : null, key = hit ? hit.key : null; if (key !== hov) { hov = key; document.body.style.cursor = key ? "pointer" : "" } if (reduce) frame(3) }, { passive: true });
+        addEventListener("click", e => { if (!allowed(e)) return; const hit = hitTest(e.clientX, e.clientY); if (!hit) return; const hb = hubs[hit.hub]; waves.push({ u: hb.u, v: hb.v, t: performance.now() / 1e3 }); dispatchEvent(new CustomEvent("iu:city", { detail: hit.hub })); $("#network").scrollIntoView({ behavior: "smooth" }) });
+        const resize = () => { q = Math.min(devicePixelRatio || 1, N.dpr); canvas.width = Math.round(innerWidth * q); canvas.height = Math.round(innerHeight * q); if (reduce) frame(3) };
+        addEventListener("resize", resize); resize();
+        if (reduce) { addEventListener("scroll", () => frame(3), { passive: true }); addEventListener("themechange", () => frame(3)); frame(3) }
+        else { const loop = now => { if (!document.hidden) frame(now / 1e3); requestAnimationFrame(loop) }; requestAnimationFrame(loop) }
+      })();
+
+      /* GSAP Journey */
+      const jr = $("#journey");
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        const cards = $$(".jr-card"), fill = $("#jr-fill"), track = $("#jr-track");
+        const prog = p => { fill.style.transform = `scaleX(${p})`; const i = Math.min(cards.length - 1, Math.floor(p * cards.length * .999)); cards.forEach((c, j) => c.classList.toggle("on", j === i)) };
+        const mm = gsap.matchMedia();
+        mm.add("(min-width:900px) and (prefers-reduced-motion:no-preference)", () => {
+          jr.classList.add("jr-on"); const dist = () => Math.max(track.scrollWidth - document.documentElement.clientWidth, 0);
+          gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: jr, start: "top top", end: () => "+=" + dist(), pin: true, scrub: .5, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: s => prog(s.progress) } });
+          return () => jr.classList.remove("jr-on");
+        });
+        mm.add("(max-width:899px), (prefers-reduced-motion:reduce)", () => { ScrollTrigger.create({ trigger: jr, start: "top 70%", end: "bottom 60%", onUpdate: s => prog(s.progress) }) });
+        const rf = () => ScrollTrigger.refresh(); addEventListener("load", rf); document.fonts?.ready.then(rf);
+      }
+
+      /* 3D Globe */
+      (() => {
+        const CITIES = [
+          ["Delhi NCR", 28.6, 77.2, "Home base and national headquarters for every corridor."],
+          ["London", 51.5, -.1, "Sample corridor: policy and civic leadership exchange."],
+          ["Singapore", 1.35, 103.8, "Sample corridor: startup and trade ecosystems."],
+          ["Dubai", 25.2, 55.3, "Sample corridor: business and brand partnerships."],
+          ["New York", 40.7, -74, "Sample corridor: multilateral and youth forums."],
+          ["Nairobi", -1.29, 36.8, "Sample corridor: social enterprise and civic technology."],
+          ["Sydney", -33.9, 151.2, "Sample corridor: university and student exchange."]
+        ];
+        let selectCity = () => { };
+        const info = $("#gl-info"), gchips = chipGroup($("#gl-chips"), CITIES.map(c => c[0]), i => selectCity(i));
+        const showCity = i => { info.innerHTML = `<p class="k">${i ? "Sample corridor" : "Home base"}</p><h3>${i ? "Delhi to " + CITIES[i][0] : CITIES[0][0]}</h3><p>${CITIES[i][3]}</p>` }; showCity(0);
+
+        const startGlobe = () => {
+          const T = window.THREE, cv = $("#globe3d"); if (!T) return;
+          let R; try { R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }) } catch { return }
+          const sc = new T.Scene(), cam = new T.PerspectiveCamera(34, 1, .1, 20), G = new T.Group(), G2 = CFG.globe;
+          cam.position.z = 3.6; sc.add(G); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+          const ll = (la, lo, r = 1) => { const p = (90 - la) * Math.PI / 180, l = (lo + 180) * Math.PI / 180; return new T.Vector3(-r * Math.sin(p) * Math.cos(l), r * Math.cos(p), r * Math.sin(p) * Math.sin(l)) };
+          const body = new T.Mesh(new T.SphereGeometry(.985, 48, 48), new T.MeshBasicMaterial({ transparent: true, opacity: .92 })); G.add(body);
+          const pa = new Float32Array(G2.dots * 3);
+          for (let i = 0; i < G2.dots; i++) { const y = 1 - i / (G2.dots - 1) * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996; pa.set([Math.cos(a) * r, y, Math.sin(a) * r], i * 3) }
+          const pg = new T.BufferGeometry(); pg.setAttribute("position", new T.BufferAttribute(pa, 3));
+          const dots = new T.Points(pg, new T.PointsMaterial({ size: .016, transparent: true, opacity: .75 })); G.add(dots);
+          const lineMat = new T.LineBasicMaterial({ transparent: true, opacity: .18 });
+          for (let la = -60; la <= 60; la += 30) { const pts = []; for (let lo = 0; lo <= 360; lo += 6)pts.push(ll(la, lo - 180, 1.001)); G.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), lineMat)) }
+          for (let lo = -180; lo < 180; lo += 30) { const pts = []; for (let la = -90; la <= 90; la += 6)pts.push(ll(la, lo, 1.001)); G.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), lineMat)) }
+          const accMat = new T.MeshBasicMaterial(), arcMat = new T.LineBasicMaterial({ transparent: true, opacity: .7 }), hitMat = new T.MeshBasicMaterial({ transparent: true, opacity: 0 });
+          const pins = [], hits = [], pulses = [], a0 = ll(CITIES[0][1], CITIES[0][2]);
+          CITIES.forEach((c, i) => {
+            const p = ll(c[1], c[2], 1.01), m = new T.Mesh(new T.SphereGeometry(i ? .026 : .04, 16, 16), accMat); m.position.copy(p); G.add(m); pins.push(m);
+            const h = new T.Mesh(new T.SphereGeometry(.08, 8, 8), hitMat); h.position.copy(p); h.userData.i = i; G.add(h); hits.push(h);
+            if (i) {
+              const b = ll(c[1], c[2]), ang = a0.angleTo(b), pts = [];
+              for (let k = 0; k <= 48; k++) { const t = k / 48; pts.push(a0.clone().lerp(b, t).normalize().multiplyScalar(1 + Math.sin(Math.PI * t) * (.06 + ang * .12))) }
+              const cu = new T.CatmullRomCurve3(pts); G.add(new T.Line(new T.BufferGeometry().setFromPoints(cu.getPoints(60)), arcMat));
+              const s = new T.Mesh(new T.SphereGeometry(.014, 8, 8), accMat); G.add(s); pulses.push({ s, cu, t: Math.random(), v: .1 + Math.random() * .08 });
+            }
+          });
+          const paint = () => { const cs = getComputedStyle(root); body.material.color.set(cs.getPropertyValue("--bg").trim()); dots.material.color.set(cs.getPropertyValue("--ink").trim()); lineMat.color.set(cs.getPropertyValue("--ink").trim()); accMat.color.set(cs.getPropertyValue("--acc").trim()); arcMat.color.set(cs.getPropertyValue("--acc").trim()) };
+          paint(); new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+          let focusQ = null, focusN = 0, drag = false, moved = 0, lx = 0, ly = 0, vis = false, raf = 0;
+          const Y = new T.Vector3(0, 1, 0), X = new T.Vector3(1, 0, 0), q = new T.Quaternion(), ray = new T.Raycaster(), nd = new T.Vector2();
+          selectCity = i => { showCity(i); focusQ = new T.Quaternion().setFromUnitVectors(ll(CITIES[i][1], CITIES[i][2]).normalize(), new T.Vector3(0, 0, 1)); focusN = CFG.focusFrames; gchips.forEach((b, j) => b.setAttribute("aria-pressed", j === i)); pins.forEach((p, j) => p.scale.setScalar(j === i ? 1.8 : 1)) };
+          G.quaternion.setFromUnitVectors(a0.clone().normalize(), new T.Vector3(0, 0, 1));
+          cv.addEventListener("pointerdown", e => { drag = true; moved = 0; lx = e.clientX; ly = e.clientY; focusQ = null; cv.setPointerCapture(e.pointerId) });
+          cv.addEventListener("pointermove", e => { if (!drag) return; const dx = e.clientX - lx, dy = e.clientY - ly; moved += Math.abs(dx) + Math.abs(dy); lx = e.clientX; ly = e.clientY; G.quaternion.premultiply(q.setFromAxisAngle(Y, dx * G2.drag)).premultiply(q.setFromAxisAngle(X, dy * G2.drag)); if (reduce) R.render(sc, cam) });
+          cv.addEventListener("pointerup", e => { drag = false; if (moved > 6) return; const r = cv.getBoundingClientRect(); nd.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(nd, cam); const h = ray.intersectObjects(hits)[0]; if (h) gchips[h.object.userData.i].click() });
+          const size = () => { const w = cv.parentElement.clientWidth, h = cv.parentElement.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); R.render(sc, cam) };
+          new ResizeObserver(size).observe(cv.parentElement); size();
+          const loop = () => { raf = requestAnimationFrame(loop); if (focusQ && focusN-- > 0) G.quaternion.slerp(focusQ, .09); else if (!drag) G.quaternion.premultiply(q.setFromAxisAngle(Y, G2.spin)); pulses.forEach(p => { p.t = (p.t + p.v / 60) % 1; p.cu.getPoint(p.t, p.s.position) }); R.render(sc, cam) };
+          new IntersectionObserver(([e]) => { vis = e.isIntersecting; cancelAnimationFrame(raf); raf = 0; if (vis && !reduce) raf = requestAnimationFrame(loop) }).observe(cv);
+        };
+        let loaded = false;
+        new IntersectionObserver((es, o) => {
+          if (!es[0].isIntersecting || loaded) return; loaded = true; o.disconnect();
+          const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"; s.onload = startGlobe; document.head.append(s);
+        }, { rootMargin: "400px" }).observe($("#globe"));
+      })();
+
+      /* Command Palette */
+      (() => {
+        const dlg = $("#cmd"), cq = $("#cq"), cl = $("#cl");
+        const ACTS = [
+          ["Announcements", "Live Console", () => jump("#announcements")],
+          ["Programmes", "Section", () => jump("#programmes")],
+          ["Streak Ladder & Core Committees", "Section", () => jump("#ecosystem-core")],
+          ["Live Experience Gallery", "Section", () => jump("#gallery")],
+          ["All 13 ecosystems & Quick-Apply", "Section", () => jump("#initiatives")],
+          ["Leadership, Charter & Leaderboard", "Section", () => jump("#leadership")],
+          ["Chapter network (10 cities)", "Section", () => jump("#network")],
+          ["Delhi estimator & 30s Speak Booth", "Section", () => jump("#tools")],
+          ["Live audits & project tracks", "Section", () => jump("#audits")],
+          ["For students (3-step Circle Quiz)", "Space", () => { pickFy(0); jump("#for-you") }],
+          ["For colleges", "Space", () => { pickFy(1); jump("#for-you") }],
+          ["For brands", "Space", () => { pickFy(2); jump("#for-you") }],
+          ["For communities & live events", "Space", () => { pickFy(3); jump("#for-you") }],
+          ["Your first year", "Section", () => jump("#journey")],
+          ["Global corridors (3D Globe)", "Section", () => jump("#globe")],
+          ["Switch theme (Dark / Light)", "Action", () => $("#theme").click()],
+          ["Admin CMS Login", "Portal", () => location.href = "/admin"]
+        ];
+        let shown = ACTS, cur = 0;
+        const cmdRender = () => {
+          cl.replaceChildren();
+          shown.forEach((a, i) => {
+            const li = document.createElement("li"), b = document.createElement("button");
+            b.type = "button"; b.setAttribute("role", "option"); b.setAttribute("aria-selected", i === cur);
+            b.innerHTML = `${a[0]}<small>${a[1]}</small>`; b.onclick = () => run(i); li.append(b); cl.append(li);
+          });
+        };
+        const run = i => { const a = shown[i]; if (!a) return; dlg.close(); setTimeout(a[2], 60) };
+        const openCmd = () => { cq.value = ""; shown = ACTS; cur = 0; cmdRender(); dlg.showModal(); cq.focus() };
+        cq.oninput = () => { const v = cq.value.toLowerCase(); shown = ACTS.filter(a => a[0].toLowerCase().includes(v)); cur = 0; cmdRender() };
+        cq.onkeydown = e => {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); cur = (cur + (e.key === "ArrowDown" ? 1 : -1) + shown.length) % Math.max(shown.length, 1); cmdRender() }
+          else if (e.key === "Enter") { e.preventDefault(); run(cur) }
+        };
+        dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close() });
+        $("#kbtn").onclick = openCmd;
+        addEventListener("keydown", e => { if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !/input|textarea/i.test(e.target.tagName))) { e.preventDefault(); dlg.open ? dlg.close() : openCmd() } });
+      })();
+
+      /* Mascot Robot */
+      const bot = (() => {
+        const btn = $("#bot"), R = CFG.robot, wrap = btn.parentElement, bub = $("#bub"), face = $("#face"), head = $("#head"), mouth = $("#mouth");
+        const MOUTH = { idle: "M45 50q5 3 10 0", happy: "M42 48q8 9 16 0", hit: "M44 53q6-5 12 0", dizzy: "M43 51q3-3 7 0t7 0", sleep: "M47 51h6" };
+        const PET = ["Hehe", "Purr…", "More!", "Yay!"], OUCH = ["Ow!", "Hey!", "Boop!", "Oof!"];
+        let st = "idle", stT, bubT, hitT, hits = 0, pet = 0, lx = 0, ly = 0, lastHeart = 0, lastAct = performance.now();
+        const say = (t, ms = 1400) => { bub.textContent = t; bub.classList.add("on"); clearTimeout(bubT); bubT = setTimeout(() => bub.classList.remove("on"), ms) };
+        const set = (s, ms) => { btn.classList.remove("s-" + st); void btn.offsetWidth; st = s; btn.classList.add("s-" + s); mouth.setAttribute("d", MOUTH[s]); clearTimeout(stT); if (ms) stT = setTimeout(() => set("idle"), ms) };
+        const heart = () => { const h = document.createElement("i"); h.className = "hrt"; h.textContent = "♥"; h.style.setProperty("--dx", Math.random() * 40 - 20 + "px"); h.style.left = 30 + Math.random() * 40 + "%"; wrap.append(h); setTimeout(() => h.remove(), 1100) };
+        const look = (x, y) => { const r = btn.getBoundingClientRect(), dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height * .4), d = Math.hypot(dx, dy) || 1, k = Math.min(d / 260, 1); face.style.transform = `translate(${dx / d * k * R.look}px,${dy / d * k * R.look * .75}px)`; head.style.transform = `rotate(${Math.max(-1, Math.min(1, dx / innerWidth * 2)) * R.tilt}deg)` };
+        const wake = () => { lastAct = performance.now(); if (st === "sleep") { set("idle"); say("Oh! Hi!") } };
+        addEventListener("pointermove", e => { look(e.clientX, e.clientY); wake() }, { passive: true });
+        addEventListener("keydown", wake); addEventListener("scroll", wake, { passive: true });
+        btn.addEventListener("pointerenter", e => { lx = e.clientX; ly = e.clientY; pet = 0 });
+        btn.addEventListener("pointerleave", () => { pet = 0 });
+        btn.addEventListener("pointermove", e => {
+          pet += Math.hypot(e.clientX - lx, e.clientY - ly); lx = e.clientX; ly = e.clientY;
+          if (pet > R.petDist && st !== "hit" && st !== "dizzy") { set("happy", R.happyMs); const n = performance.now(); if (n - lastHeart > 350) { lastHeart = n; heart(); if (Math.random() < .25) say(PET[Math.floor(Math.random() * PET.length)]) } }
+        });
+        setInterval(() => { pet *= .8 }, 100);
+        btn.addEventListener("click", () => {
+          hits++; clearTimeout(hitT); hitT = setTimeout(() => { hits = 0 }, R.hitWindow);
+          if (hits >= R.dizzyHits) { hits = 0; set("dizzy", 2200); say("Dizzy… x_x", 2000) } else { set("hit", R.hitMs); say(OUCH[Math.floor(Math.random() * OUCH.length)]) }
+        });
+        const blink = () => { if (st === "idle" || st === "sleep") { btn.classList.add("blink"); setTimeout(() => btn.classList.remove("blink"), 140) } setTimeout(blink, R.blinkMs + Math.random() * 2400) };
+        setTimeout(blink, R.blinkMs);
+        setInterval(() => { if (st === "idle" && performance.now() - lastAct > R.sleepMs) { set("sleep"); say("zzz…", 3000) } }, 1000);
+        return { hello: () => { set("happy", 1800); say("Ready to speak?", 2000); heart() } };
+      })();
+
+      /* Fast 650ms Loader */
+      (() => {
+        const el = $("#loader"); if (!el) return;
+        let done = false;
+        const finish = () => { if (done) return; done = true; root.classList.remove("loading"); el.classList.add("out"); setTimeout(() => { el.remove(); bot.hello() }, 450) };
+        if (reduce) { root.classList.remove("loading"); el.remove(); return }
+        const bar = $(".ld-bar b", el), t0 = performance.now();
+        el.onclick = finish;
+        const tick = now => {
+          if (done) return;
+          const p = Math.min((now - t0) / CFG.loadMs, 1);
+          bar.style.transform = `scaleX(${1 - Math.pow(1 - p, 2)})`;
+          p < 1 ? requestAnimationFrame(tick) : finish();
+        };
+        requestAnimationFrame(tick);
+        setTimeout(finish, 2000);
+      })();
+    });
+  </script>
+  <script>
+    addEventListener("DOMContentLoaded", () => {
+      "use strict";
+      const $ = s => document.querySelector(s), btn = $("#acct"), ad = $("#auth"), md = $("#me"), af = $("#authf");
+      const M = window.IUMember = { user: null, rsvpIds: [], rsvp: null }; let up = false;
+      const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2600) };
+      const api = async (p, method = "GET", body) => { const r = await fetch("/api/auth" + p, { method, credentials: "same-origin", headers: { "Content-Type": "application/json", "X-Requested-With": "fetch" }, body: body ? JSON.stringify(body) : undefined }); const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(j.error || "Something went wrong."); e.status = r.status; throw e } return j };
+      const paint = d => { M.user = d.user; M.data = d; M.rsvpIds = (d.rsvps || []).map(x => x.event_id); btn.textContent = d.user ? "Hi, " + d.user.name.split(" ")[0] : "Sign in"; if (window.IUEvents) IUEvents.mark(M.rsvpIds) };
+      const refresh = () => api("/me").then(paint).catch(e => { if (e.status === 404 || e.status === 405) btn.hidden = true; else paint({ user: null }) });
+      const mode = u => { up = u; $("#t-in").setAttribute("aria-selected", !u); $("#t-up").setAttribute("aria-selected", u); af.querySelectorAll("[data-up]").forEach(x => x.hidden = !u); af.elements.password.autocomplete = u ? "new-password" : "current-password"; af.elements.name.required = u; af.elements.consent.required = u; $("#auth-hint").hidden = u; af.querySelector("[data-st]").textContent = "" };
+      $("#t-in").onclick = () => mode(false); $("#t-up").onclick = () => mode(true);
+      document.querySelectorAll(".dlg").forEach(d => d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close() }));
+      const li = (main, sub, btnTxt, fn) => { const l = document.createElement("li"), d = document.createElement("div"), b = document.createElement("b"); b.textContent = main; const s = document.createElement("small"); s.textContent = sub; d.append(b, s); l.append(d); if (btnTxt) { const x = document.createElement("button"); x.type = "button"; x.className = "mini"; x.textContent = btnTxt; x.onclick = fn; l.append(x) } return l };
+      const LS = { new: "Received", contacted: "We’ve been in touch", closed: "Closed" }, fmt = s => new Date(s).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+      const renderMe = () => {
+        const d = M.data, u = d.user, f = $("#mef"); f.elements.name.value = u.name; f.elements.college.value = u.college || ""; f.elements.email.value = u.email;
+        $("#me-h").textContent = "Hi, " + u.name.split(" ")[0];
+        const r = $("#me-rsvps"); r.replaceChildren(...(d.rsvps.length ? d.rsvps.map(x => li(x.title, fmt(x.starts_at) + " · " + x.city + (x.venue ? " · " + x.venue : ""), "Cancel", async () => { try { await api("/rsvps/" + x.event_id, "DELETE"); await refresh(); renderMe(); toast("RSVP cancelled") } catch (e) { toast(e.message) } })) : [li("Nothing yet", "RSVP to an event or competition and it will show here.")]));
+        $("#me-leads").replaceChildren(...(d.leads.length ? d.leads.map(x => li(x.type[0].toUpperCase() + x.type.slice(1) + " enquiry", fmt(x.created_at + "Z") + " · " + (LS[x.status] || x.status))) : [li("No enquiries yet", "Requests you send while signed in appear here with their status.")]))
+      };
+      btn.onclick = () => { if (M.user) { renderMe(); md.showModal() } else { mode(false); af.reset(); ad.showModal() } };
+      const say = (form, t) => { form.querySelector("[data-st]").textContent = t };
+      af.onsubmit = async e => {
+        e.preventDefault(); const v = Object.fromEntries(new FormData(af)); say(af, "One moment…");
+        try { await api(up ? "/signup" : "/login", "POST", { name: v.name, email: v.email, password: v.password, consent: !!v.consent }); await refresh(); ad.close(); toast(up ? "Welcome to InteractUp!" : "Welcome back, " + M.user.name.split(" ")[0]) } catch (x) { say(af, x.message) }
+      };
+      $("#mef").onsubmit = async e => { e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)); try { await api("/me", "PATCH", { name: v.name, college: v.college }); await refresh(); say(e.target, "Saved.") } catch (x) { say(e.target, x.message) } };
+      $("#pwf").onsubmit = async e => { e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)); try { await api("/password", "POST", { current: v.current, next: v.next }); e.target.reset(); say(e.target, "Password updated.") } catch (x) { say(e.target, x.message) } };
+      $("#delf").onsubmit = async e => { e.preventDefault(); if (!confirm("Delete your account permanently?")) return; try { await api("/me", "DELETE", { password: new FormData(e.target).get("password") }); md.close(); paint({ user: null }); toast("Your account was deleted") } catch (x) { say(e.target, x.message) } };
+      $("#signout").onclick = async () => { await api("/logout", "POST").catch(() => { }); paint({ user: null }); md.close(); toast("Signed out") };
+      M.rsvp = async ev => { try { const r = await fetch("/api/rsvp", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event_id: ev.eid }) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Could not register."); IUEvents.add(ev.id); await refresh(); toast("You’re registered. Find it in My space.") } catch (x) { toast(x.message) } };
+      refresh();
+    });
+  </script>
+</body>
+
+</html>
